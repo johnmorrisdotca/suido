@@ -20,3 +20,11 @@ How Suido's fixed levels are stored, read, proved and made, and the set of sixty
 - **Proved on every build** as the first set's are: each is solved from scratch and has exactly one answer, no two are the same board turned or mirrored, and the score, the sizes, the twists and the big pieces each level's row declares are read again from its board.
 - **A row's answer for a square.** A big piece or a block turns as a whole and its pieces move round it, so an answer is not a turn for each cell there: the square's quarter turns are written at its top left cell, with 0 at the other three (`turnsOf`, `levelSolution`).
 - **Made on a desk**, as the first set: `node scripts/suido-big-levels.ts` makes a pool of boards of each kind a place can be at each size, scores them across the set, and takes for each of the sixty-four places the board nearest its aim (1 to 100 in even steps) that is no easier than the one before. About fifteen minutes on one laptop.
+
+## The second set, the order and the blocks
+
+Moved here from the README's "Levels".
+
+- **A second set, with big pieces.** `loadSuidoBigLevels()` fetches sixty-four levels with 2×2 big pieces among the ordinary 1×1 ones, from the easiest to the hardest across every size from 5×5 to 20×20, scored 1 to 100 across sizes (`suidoBigScore(level)`), with more big pieces and trickier ones as the levels climb. 
+- **Easy to hard.** Every level is no easier than the one before, by `exactDifficultyOf` (its place among boards of its size, kind and wrap, from 1 to 100). Level 1 of a size is among the easiest boards of it and level 256 among the hardest. `suidoMarks(size, level)` is the difficulty as 1 to 5 (the score in steps of twenty), read without loading the size.
+- **Blocks of sixteen.** A block opens once every level of the block before is solved (`openSuidoLevels(size, solved)`, `nextSuidoLevel`, `blockOf`, `blockRange`). The first block is plain. From the second, the 15th level of a block *teaches* a twist and the 16th *tests* it (`suidoRole(size, level)`): drains, then pumps, locked pieces, walls, wrap, and inlet to outlet. From the eighth block the twists are combined (wrap with locks, walls with locks, pumps with drains, and on to a block with wrap, drains and walls together), and from then on the other places of a block carry twists too.

@@ -497,9 +497,9 @@ import { loadSuidoLevels, SUIDO_SIZES, SUIDO_LEVEL_COUNTS, openSuidoLevels } fro
 Like its sibling [Tsunagi](https://github.com/johnmorrisdotca/tsunagi), Suido has fixed, numbered levels: level 12 at 7×7 is one board for everybody, so a time on it can be compared with anybody's.
 
 - **Sizes**: `5x5` to `14x14`, then three pipe shapes, `5x7`, `6x10` and `8x14` (width by height), then the huge boards: `20x20`, `28x28` and the long `20x50`. `SUIDO_SIZES` lists them and `SUIDO_LEVEL_COUNTS` says how many levels each has: 256 each for the thirteen of 14×14 and under, sixty-four (four blocks) for each huge one, 3,520 in all.
-- **A second set, with big pieces.** `loadSuidoBigLevels()` fetches sixty-four levels with 2×2 big pieces among the ordinary 1×1 ones, from the easiest to the hardest across every size from 5×5 to 20×20, scored 1 to 100 across sizes (`suidoBigScore(level)`), with more big pieces and trickier ones as the levels climb. How levels are stored, read, proved and made, and this set, are in [docs/LEVELS.md](docs/LEVELS.md).
-- **Easy to hard.** Every level is no easier than the one before, by `exactDifficultyOf` (its place among boards of its size, kind and wrap, from 1 to 100). Level 1 of a size is among the easiest boards of it and level 256 among the hardest. `suidoMarks(size, level)` is the difficulty as 1 to 5 (the score in steps of twenty), read without loading the size.
-- **Blocks of sixteen.** A block opens once every level of the block before is solved (`openSuidoLevels(size, solved)`, `nextSuidoLevel`, `blockOf`, `blockRange`). The first block is plain. From the second, the 15th level of a block *teaches* a twist and the 16th *tests* it (`suidoRole(size, level)`): drains, then pumps, locked pieces, walls, wrap, and inlet to outlet. From the eighth block the twists are combined (wrap with locks, walls with locks, pumps with drains, and on to a block with wrap, drains and walls together), and from then on the other places of a block carry twists too.
+- **A second set, with big pieces.** `loadSuidoBigLevels()` fetches sixty-four levels with 2×2 big pieces among the ordinary ones, scored 1 to 100 across sizes (`suidoBigScore(level)`).
+- **Easy to hard.** Every level is no easier than the one before, by `exactDifficultyOf`; `suidoMarks(size, level)` is the difficulty as 1 to 5, read without loading the size.
+- **Blocks of sixteen.** A block opens once every level of the block before is solved (`openSuidoLevels(size, solved)`, `nextSuidoLevel`, `blockOf`, `blockRange`), and from the second block the 15th level of a block teaches a twist and the 16th tests it (`suidoRole(size, level)`). How levels are stored, read, proved and made, the order and the blocks are in [docs/LEVELS.md](docs/LEVELS.md).
 
 `twistsOf(layout)` reads the twists a board has (`drains`, `pumps`, `locked`, `walls`, `wrap`, `inlet-outlet`), for a chip on a level or a filter on a list.
 
@@ -540,16 +540,8 @@ where the cell has a **pump**, and `A`–`P` where it has a **drain**. A code wr
 from how the pieces face when the board is solved is the board's answer, and a
 site checks a solve by being sent that code.
 
-The flags are `d` (drains), `i` (inlet to outlet) and `w` (wrap), the kind's letter first. After the cells come four optional lists, in this order:
+The flags are `d` (drains), `i` (inlet to outlet) and `w` (wrap). After the cells come four optional lists: locked pieces (`;l`), walls (`;w`), big pieces (`;b`) and blocks that turn as one (`;k`). Their order, the rules for a big piece or a block, and how an edge is numbered are in [docs/BOARD_CODES.md](docs/BOARD_CODES.md).
 
-```text
-7x7dw:0b3a…;l3,17,22;w4,9      locked pieces by cell number (;l), then walls by edge number (;w)
-8x8:0b3a…;b9,40;k21            big pieces (;b) and blocks that turn as one (;k), each by the number of its top left cell
-```
-
-A big piece or a block is a square of four cells, named by its top left cell, and cannot cross the edge of the board, overlap another, or hold a pump, a drain or a locked piece; a big piece is joined inside (where two of its cells meet, either both open towards each other or neither does), only a network has them, and a wall cannot stand between two of a block's cells.
-
-An edge is `cell * 2` for the wall on the east side of a cell and `cell * 2 + 1` for the one on its south side (on a board that wraps the east of the last column and the south of the last row are real edges).
 
 ## Drawing
 
@@ -572,21 +564,9 @@ board?.restart(); board?.load({ code: other.code, answer: other.answer });
 
 A tap turns a piece a quarter clockwise; shift with a tap, or a right click, turns it the other way (or the other way round, with `turning: "anticlockwise"`); the arrows move between pieces and enter or space turns one, with shift the other way. A locked piece, bare ground and a cross are not turned. The water is drawn dry and then painted on the next frame, so the first flow is seen, and it runs back out of a pipe turned away. The board is one box in the board's own shape, and the lines of words under it keep the room they need, so nothing moves as pieces are turned or messages come and go.
 
-**A big board is zoomed and moved about.** Where the pieces would be smaller than 22 pixels across the box they are in (20×20 and bigger on a phone, 28×28 on a desk), a row of three buttons, **Zoom out**, **Zoom in** and **Whole board**, sits under the board, and the board itself answers a pinch of two fingers, a drag once it is zoomed in, and the wheel over the board, which zooms it (a sideways swipe moves a zoomed board). A press that moved is not a tap: the click that ends a drag is swallowed, so the piece under a finger that panned the board is not turned. The view is the drawing's own `viewBox`, so the pipes stay crisp however far in it is. `zoom: "off"` leaves the board as it is. `view()` and `zoom("in" | "out" | "fit")` are on the handle; for a board you draw yourself, see `attachSuidoView` in [docs/API.md](docs/API.md).
+A big board can be zoomed and moved about (a pinch, a drag, the wheel, or the Zoom out, Zoom in and Whole board buttons; `zoom: "off"` leaves it as it is), and under the board are a line saying how far the water has got, a line of turns and par, a line for a hint, and **Start over** and **Hint** buttons (`controls: false` removes them). `chips` adds a row with each twist the board has. Everything a button does is also a method on the handle (`restart`, `hint`, `turn`, `load`, `set`, `view`, `zoom`, `destroy`). The zoom, the controls and the chips are described in [docs/PLAYING_IN_A_PAGE.md](docs/PLAYING_IN_A_PAGE.md).
 
-Under the board, unless `controls: false`: a line saying how far the water has got and how many ends leak, or that it is solved; a line of turns, par (if there is an `answer`) and hints; a line for what a hint says; and **Start over**, **Hint** (if `hints` is on and there is an `answer`, which lights a piece to turn) and the direction a tap turns. `chips` adds a row with each twist the board has, or Plain, each with the line that explains it as its hover text. Everything a button does is also a method on the handle (`restart`, `hint`, `turn`, `load`, `set`, `view`, `zoom`, `destroy`).
-
-| Option | What it does |
-| --- | --- |
-| `code`, `answer` | the board, and its one answer; the answer is needed for Hint and the par, and is ignored if it is not an answer to the board |
-| `progress` | a game half played, as `gameProgress` or an event's `progress` wrote it |
-| `shown` | open on the answer, saying it was solved before, until the next turn |
-| `turning` | `clockwise` (default) or `anticlockwise` |
-| `hints` | offer Hint (default off) |
-| `controls`, `chips` | the buttons and words under the board (default on), and the twists as chips (default off) |
-| `zoom` | `auto` (default): a board too big for a thumb can be zoomed and moved about; `off`: never |
-| `language` | `en` or `ja`; left out, the host's `lang` or the page's, and it follows the page's |
-| `onChange`, `onTurn`, `onHint`, `onTurning`, `onSolve` | callbacks, and the same as DOM events on the host: `suido-change`, `suido-turn`, `suido-hint`, `suido-turning`, `suido-solve`. A `detail` has `code` (the game as a code), `progress` (to keep the game), `turns`, `hints`, `solved` and, for a turn or a hint, `cell` |
+The options are `code` and `answer` (the board and its one answer, needed for Hint and the par), `progress`, `shown`, `turning`, `hints`, `controls`, `chips`, `zoom`, `language`, and the callbacks `onChange`, `onTurn`, `onHint`, `onTurning` and `onSolve`, which are also DOM events on the host (`suido-change`, `suido-turn`, `suido-hint`, `suido-turning`, `suido-solve`). What each does is in [docs/PLAYING_IN_A_PAGE.md](docs/PLAYING_IN_A_PAGE.md).
 
 ### The element
 
