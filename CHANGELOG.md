@@ -7,6 +7,12 @@ board and its answer, and a seed makes the board it always made.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-06
+
+### Added
+
+- French: the board's words (`SUIDO_STRINGS.fr`, in `src/strings-fr.data.ts`, with French singulars), chosen by `language: "fr"`, `lang="fr"` on the element, or a page in any `fr-*` language. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 ## [1.7.0] - 2026-11-03
 
 ### Added
@@ -279,7 +285,8 @@ drawing, and a demo to play.
 - A demo in English and Japanese, with the family's cloth patches, a hint, a
   timer, and keyboard play.
 
-[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/johnmorrisdotca/suido/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/johnmorrisdotca/suido/compare/v1.6.1...v1.7.0
 [1.6.0]: https://github.com/johnmorrisdotca/suido/compare/v1.5.0...v1.6.0
 [1.4.1]: https://github.com/johnmorrisdotca/suido/compare/v1.4.0...v1.4.1

@@ -10,16 +10,16 @@
       "gzip": 7210
     },
     "./play": {
-      "minified": 45738,
-      "gzip": 15670
+      "minified": 49215,
+      "gzip": 16883
     },
     "./element": {
-      "minified": 1020757,
-      "gzip": 451627
+      "minified": 1024239,
+      "gzip": 452812
     },
     "./element/define": {
-      "minified": 1020762,
-      "gzip": 451627
+      "minified": 1024244,
+      "gzip": 452816
     },
     "./levels": {
       "minified": 1030535,

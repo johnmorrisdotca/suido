@@ -378,7 +378,7 @@ export class SuidoBoard extends ElementBase {
     let answer = this.getAttribute("answer") ?? undefined;
     const turning = oneOf<SuidoTurning>(this.getAttribute("turning"), ["clockwise", "anticlockwise"]);
     const hints = isOn(this.getAttribute("hints"));
-    const language = oneOf(this.getAttribute("lang"), ["en", "ja"] as const);
+    const language = oneOf(this.getAttribute("lang"), ["en", "ja", "fr"] as const);
     const key = JSON.stringify([
       size,
       level,

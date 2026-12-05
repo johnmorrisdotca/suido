@@ -10,13 +10,13 @@ const board = document.createElement("suido-board");
 const legacy = query.get("size");
 const grid = SUIDO_SIZES.includes(query.get("grid")) ? query.get("grid") : SUIDO_SIZES.includes(legacy) ? legacy : "7x7";
 board.setAttribute("grid",grid);
-for(const [name,values] of Object.entries({size:["small","medium","large"],theme:["auto","light","dark"],lang:["en","ja"],turning:["clockwise","anticlockwise"],zoom:["auto","on","off","false","no","0"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
+for(const [name,values] of Object.entries({size:["small","medium","large"],theme:["auto","light","dark"],lang:["en","ja","fr"],turning:["clockwise","anticlockwise"],zoom:["auto","on","off","false","no","0"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
 let day=null;try{day=embedDay(query.get("daily"));if(day!==null)board.setAttribute("daily",query.get("daily"));}catch{}
 const requested=Number(query.get("level"));const level=Number.isInteger(requested)&&requested>=1&&requested<=SUIDO_LEVEL_COUNTS[grid]?requested:1;board.setAttribute("level",String(level));
 for(const name of ["hints","controls","chips","shown"]){const value=query.get(name)?.trim().toLowerCase();if(value!==undefined&&["","on","true","1","off","false","no","0"].includes(value))board.setAttribute(name,value);}
 const width=Number(query.get("width"));if(query.has("width")&&Number.isFinite(width)&&width>=200&&width<=2000)board.setAttribute("width",String(width));
 if(query.has("label")&&query.get("label").length<=200)board.setAttribute("label",query.get("label"));
-if(query.get("lang")==="ja")document.documentElement.lang="ja";
+if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 const given=query.get("code");let code=given&&given.length<=12000&&decodeLayout(given)?given:null;
 if(code!==null){board.setAttribute("code",code);day=null;}else{const rows=await loadSuidoLevels(grid);code=rows[(day===null?level:dailySuidoLevel(grid,day))-1][0];}
 const answer=query.get("answer");if(given===code&&answer&&answer.length<=12000&&checkSuidoAnswer(code,answer).ok)board.setAttribute("answer",answer);

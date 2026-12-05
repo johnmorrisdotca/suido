@@ -1,3 +1,5 @@
+import { FR } from "./strings-fr.data.ts";
+
 /**
  * THE WORDS A SUIDO BOARD SAYS, in English and Japanese: what a screen reader
  * hears of each cell, the buttons and the lines of words under a playable
@@ -15,7 +17,7 @@
  * console.log(value);
  * ```
  */
-export type SuidoLanguage = "en" | "ja";
+export type SuidoLanguage = "en" | "ja" | "fr";
 
 /** The native English and Japanese labels, announcements and interpolation templates.
  *
@@ -153,6 +155,7 @@ export const SUIDO_STRINGS: Record<SuidoLanguage, Record<string, string>> = {
     twistBlockTurnsSays:
       "点線で囲まれた4つの駒は、真ん中の輪をタップすると4つがいっしょに回り、それぞれが次の場所へ動きながら向きも変わります。1つだけ回すことはできません。",
   },
+  fr: FR,
 };
 
 /** A line in a language, with its values filled in; the line itself if there is none by that name.
@@ -175,10 +178,10 @@ export function suidoSay(language: SuidoLanguage, key: string, values: Record<st
   return line.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+/** The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  *
  * @param tag - A language tag such as en or ja-JP.
- * @returns The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+ * @returns The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  * @example
  * ```ts
  * import { suidoLanguageOf } from "@johnmorrisdotca/suido/play";
@@ -187,5 +190,6 @@ export function suidoSay(language: SuidoLanguage, key: string, values: Record<st
  * ```
  */
 export function suidoLanguageOf(tag: string | null | undefined): SuidoLanguage {
-  return typeof tag === "string" && tag.toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = typeof tag === "string" ? tag.toLowerCase() : "";
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

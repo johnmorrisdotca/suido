@@ -90,7 +90,7 @@ const options = [
     "choice",
     ["Language", "The language of the controls and spoken puzzle."],
     ["言語", "操作ボタンと読み上げるパズルの言語です。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

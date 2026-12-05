@@ -64,6 +64,7 @@ src/
 ├── view.ts                a big board zoomed and moved about: the arithmetic of a view, and a pinch, a drag and the wheel
 ├── style.ts               the style that turns the drawing into flowing water
 ├── strings.ts             the board's words, in English and Japanese
+├── strings-fr.data.ts     the same words in French
 ├── playStyle.ts           the style of a playable board: its box, chips, words and buttons
 ├── mount.ts               mountSuido: draws a board into an element and plays it
 ├── play-entry.ts          the "/play" entry: a board played in any element

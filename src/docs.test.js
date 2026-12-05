@@ -241,35 +241,44 @@ describe("the README's promises", () => {
     expect(readme).toContain("`dailySuidoLevel(size, date)`");
   });
 
-  it("keeps docs/strings-ja.md as the board's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const lines = [
-      "# Suido's words, in English and Japanese",
-      "",
-      "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. A line\nwith `One` at the end of its name is the singular, said in English when the count is 1.",
-      "",
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-    ];
-    for (const key of Object.keys(SUIDO_STRINGS.en).filter((name) => !/One$/.test(name)))
-      lines.push(`| \`${key}\` | ${cell(SUIDO_STRINGS.en[key])} | ${cell(SUIDO_STRINGS.ja[key] ?? "")} |`);
-    const made = `${lines.join("\n")}\n`;
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
+  for (const [code, name] of [
+    ["ja", "Japanese"],
+    ["fr", "French"],
+  ])
+    it(`keeps docs/strings-${code}.md as the board's words, English beside ${name} (pnpm docs:make rewrites it)`, () => {
+      const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+      const lines = [
+        `# Suido's words, in English and ${name}`,
+        "",
+        "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "",
+        `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+        "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. A line\nwith `One` at the end of its name is the singular, said in English when the count is 1.",
+        "",
+        `| Name | English | ${name} |`,
+        "| --- | --- | --- |",
+      ];
+      for (const key of Object.keys(SUIDO_STRINGS.en).filter((name) => !/One$/.test(name)))
+        lines.push(`| \`${key}\` | ${cell(SUIDO_STRINGS.en[key])} | ${cell(SUIDO_STRINGS[code][key] ?? "")} |`);
+      const made = `${lines.join("\n")}\n`;
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
+
+  it("has a French line for every English one, singulars included, and no other", () => {
+    expect(Object.keys(SUIDO_STRINGS.fr)).toEqual(Object.keys(SUIDO_STRINGS.en));
   });
 
-  it("has a Japanese line for every English one, with the same braces in it", () => {
-    for (const [key, line] of Object.entries(SUIDO_STRINGS.en)) {
-      if (/One$/.test(key)) continue;
-      const ja = SUIDO_STRINGS.ja[key];
-      expect(ja, key).toBeDefined();
-      expect([...ja.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(), key).toEqual(
-        [...line.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(),
-      );
-    }
+  it("has a Japanese and a French line for every English one, with the same braces in it", () => {
+    for (const [key, line] of Object.entries(SUIDO_STRINGS.en))
+      for (const language of ["ja", "fr"]) {
+        if (/One$/.test(key) && language === "ja") continue;
+        const ja = SUIDO_STRINGS[language][key];
+        expect(ja, key).toBeDefined();
+        expect([...ja.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(), key).toEqual(
+          [...line.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(),
+        );
+      }
   });
 
   it("has the files a visitor looks for: issue templates, a pull request template, a security policy", () => {

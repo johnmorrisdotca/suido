@@ -91,7 +91,7 @@ makeSuido({ size: 8, kind: "inlet-outlet", locked: 3, walls: 4, seed: 7 });   //
 - **Boards and games as short strings**, so a board, its answer and a game half played can be kept in a database column.
 - **The water flows.** The board is drawn as SVG text in an entry of its own and painted in place, so the water runs along the pipes and back out of one turned away.
 - **Played in any page** by tap, mouse and keyboard, with a hint, Start over and the twists as chips, as one function call (`mountSuido`) or one tag (`<suido-board>`).
-- **English and Japanese**, in the board's words and the demo.
+- **English, Japanese and French** in the board's words; English and Japanese in the demo.
 - **No dependencies**, no network requests, no sound, and nothing stored outside the page it is in.
 
 ### What's in it
@@ -713,7 +713,7 @@ Any browser with ES2020 modules, custom elements, SVG and CSS `aspect-ratio`: Ch
 
 ## Languages
 
-English and Japanese, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own and takes the browser's language on a first visit. The board's words (`SUIDO_STRINGS`, read with `suidoSay`) are in both. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/suido/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these two.
+English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`SUIDO_STRINGS`, read with `suidoSay`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/suido/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these.
 
 ## Roadmap
 
@@ -863,7 +863,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.7.0, makes the wheel zoom a big board and adds an embed panel and tested usage examples; 1.6.1 changes nothing a player sees.
+The latest release, 1.8.0, adds French to the board's words; 1.7.0 made the wheel zoom a big board and added an embed panel and tested usage examples.
 
 ## Licence
 
