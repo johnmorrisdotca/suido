@@ -421,7 +421,7 @@ const IDS = [
   "block-title",
 ];
 const els = Object.fromEntries(IDS.map((id) => [id, document.getElementById(id)]));
-const language = familyLanguage({
+const language = globalThis.familyLanguage({
   id: "suido",
   words: WORDS,
   onChange: () => {

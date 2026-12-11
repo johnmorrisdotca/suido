@@ -199,7 +199,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return {
+        destroy() {
+          // No preview was mounted.
+        },
+      };
     }
     const board = globalThis.document.createElement("suido-board");
     for (const [name, value] of attrs) board.setAttribute(name, value);
