@@ -64,5 +64,12 @@
         "useTemplate": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["examples/react/suido-board.d.ts"],
+      "formatter": { "enabled": false },
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    }
+  ]
 }
