@@ -838,13 +838,19 @@ Suido is one of forty-one packages, each made for the same site, each at
 
 ## Development
 
+`pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and package and size checks. Use an official Node.js build for consistent gzip sizes. CI also runs Playwright with axe scans and Linux Chromium screenshots.
+
+`pnpm check` で型や網羅率を確認し、Playwright でアクセシビリティと画面表示を検査します。
+
 ```sh
 pnpm install --frozen-lockfile
-pnpm check          # lint, types and every test
+pnpm check          # the local gate
+pnpm lint           # Biome
+pnpm test:coverage  # Vitest coverage
 pnpm test:package   # pack, install and import it as somebody who installed it would
 pnpm site           # build the demo into site/, as the Pages workflow publishes it
 node scripts/suido-levels.ts 7x7   # make a size's levels again (about 18 minutes for every size); --marks writes the marks
-pnpm test:demo      # play the demo in Chromium and WebKit
+SUIDO_TEST_PORT=8851 pnpm test:demo  # Playwright in Chromium and WebKit
 pnpm test:frameworks  # the README's React, Vue, Svelte, Angular and plain-page examples, built from the tarball and played (needs the network)
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
 pnpm test:readme    # every TypeScript and JavaScript example in this README, type-checked and run
