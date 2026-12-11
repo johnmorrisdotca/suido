@@ -115,6 +115,9 @@ input[type="range"] {
 #board .sdp-chip[data-twist="plain"] {
   opacity: 0.85;
 }
+#tag {
+  --sdp-muted: var(--muted);
+}
 .meter {
   margin: 8px 0 0;
   text-align: center;

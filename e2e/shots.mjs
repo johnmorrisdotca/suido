@@ -14,6 +14,7 @@ const browser = await chromium.launch();
 /** A picture of a level with the first `share` of its water solved, in the order the water would flow. */
 async function shot({ width, height = 844, colorScheme, lang = "en", size, level, share, path, fullPage = false }) {
   const context = await browser.newContext({
+    baseURL: "http://suido.test:8852",
     viewport: { width, height },
     colorScheme,
     reducedMotion: "reduce",
@@ -22,7 +23,7 @@ async function shot({ width, height = 844, colorScheme, lang = "en", size, level
   });
   const page = await context.newPage();
   await serve(page);
-  await page.goto(`http://suido.test/?${new URLSearchParams({ mode: "levels", size, level: String(level), lang })}`);
+  await page.goto(`/?${new URLSearchParams({ mode: "levels", size, level: String(level), lang })}`);
   await ready(page);
   const made = await levelFor(size, level);
   const game = newGame(made.code);

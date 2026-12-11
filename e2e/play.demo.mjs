@@ -247,7 +247,7 @@ test("the page keeps one steady box: nothing moves when the board is played or t
   const first = await box();
   for (const index of [1, 2, 3, 9, 16, 24]) await tap(page, cell(page, index));
   expect(await box()).toEqual(first);
-  await page.goto("http://suido.test/?mode=make&size=7x7&seed=21&lang=ja");
+  await page.goto("/?mode=make&size=7x7&seed=21&lang=ja");
   await ready(page);
   const ja = await box();
   // The header's buttons can wrap onto another row in Japanese; what is under the header does not move relative to it.

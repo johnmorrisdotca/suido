@@ -168,7 +168,7 @@ test("a long pipe board is drawn in its own shape, fits the screen, and keeps on
       await tap(page, cell(page, index));
     await page.evaluate(() => window.scrollTo(0, 0));
     expect(await page.locator(at("board")).boundingBox()).toEqual(table);
-    await page.goto(`http://suido.test/?mode=levels&size=${size}&level=1&lang=ja`);
+    await page.goto(`/?mode=levels&size=${size}&level=1&lang=ja`);
     await ready(page);
     const ja = await page.locator(at("board")).boundingBox();
     // The header's buttons can wrap onto another row in Japanese; the board does not move relative to it.

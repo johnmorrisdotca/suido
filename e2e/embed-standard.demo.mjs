@@ -5,7 +5,7 @@ test("the shared puzzle builder covers options, previews a level and writes ever
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://suido.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage suido-board svg")).toBeVisible();
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
     await page.locator(`#bld-formats [data-format="${format}"]`).click();
@@ -20,7 +20,7 @@ test("the shared puzzle builder covers options, previews a level and writes ever
 
 test("a fixed UTC date repeats its level, preserving old grid sizes and new display sizes", async ({ page }) => {
   await serve(page);
-  await page.goto("http://suido.test/embed/?grid=7x7&daily=2026-10-09&size=small");
+  await page.goto("/embed/?grid=7x7&daily=2026-10-09&size=small");
   const board = page.locator("suido-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).toHaveAttribute("data-day", "2026-10-09");
@@ -29,7 +29,7 @@ test("a fixed UTC date repeats its level, preserving old grid sizes and new disp
   await page.reload();
   await expect(board.locator("svg")).toBeVisible();
   expect(await board.evaluate((element) => element.progress)).toBe(before.code);
-  await page.goto("http://suido.test/embed/?size=5x5&level=1");
+  await page.goto("/embed/?size=5x5&level=1");
   await expect(board.locator("svg")).toBeVisible();
   expect(await board.evaluate((element) => element.game.start.width)).toBe(5);
 });
@@ -37,9 +37,7 @@ test("a fixed UTC date repeats its level, preserving old grid sizes and new disp
 test("properties preserve live getters and callbacks; false switches, themes and labels work", async ({ page }) => {
   await serve(page);
   const label = '<img src=x onerror="bad">';
-  await page.goto(
-    `http://suido.test/embed/?grid=5x5&level=1&controls=false&zoom=no&theme=dark&label=${encodeURIComponent(label)}`,
-  );
+  await page.goto(`/embed/?grid=5x5&level=1&controls=false&zoom=no&theme=dark&label=${encodeURIComponent(label)}`);
   const board = page.locator("suido-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).toHaveAttribute("aria-label", label);
@@ -82,12 +80,15 @@ test("properties preserve live getters and callbacks; false switches, themes and
   await expect(board).toHaveAttribute("width", "280");
 });
 
-test("native turns cross a host shadow root and forward matching detail through an iframe", async ({ page }) => {
+test("native turns cross a host shadow root and forward matching detail through an iframe", async ({
+  page,
+  baseURL,
+}) => {
   await serve(page);
   await page.route("http://host.test/", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="http://suido.test")messages.push(event.data);});</script><iframe src="http://suido.test/embed/?grid=5x5&level=1" width="360" height="850"></iframe>',
+      body: `<script>window.messages=[];addEventListener("message",event=>{if(event.origin===${JSON.stringify(baseURL)})messages.push(event.data);});</script><iframe src="${baseURL}/embed/?grid=5x5&level=1" width="360" height="850"></iframe>`,
     }),
   );
   await page.goto("http://host.test/");
@@ -103,7 +104,7 @@ test("native turns cross a host shadow root and forward matching detail through 
   const message = await page.evaluate(() => window.messages.find((made) => made.type === "suido-turn"));
   expect(message.detail.turns).toBe(1);
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
-  const child = page.frames().find((frame) => frame.url().startsWith("http://suido.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${baseURL}/embed/`));
   await child.evaluate(async () => {
     const host = document.createElement("div");
     document.body.replaceChildren(host);
@@ -124,20 +125,20 @@ test("native turns cross a host shadow root and forward matching detail through 
   await expect.poll(() => child.evaluate(() => window.turnCrossed)).toBe(true);
 });
 
-test("copied iframe code fits a narrow article and invalid daily dates are ignored", async ({ page }) => {
+test("copied iframe code fits a narrow article and invalid daily dates are ignored", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://suido.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage suido-board svg")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/suido/", "http://suido.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/suido/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   await page.route("http://article.test/", (route) =>
     route.fulfill({ contentType: "text/html", body: `<style>body{margin:0;width:320px}</style>${code}` }),
   );
   await page.goto("http://article.test/");
   await expect(page.frameLocator("iframe").locator("suido-board svg")).toBeVisible();
-  const child = page.frames().find((frame) => frame.url().startsWith("http://suido.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${baseURL}/embed/`));
   expect(
     await child.evaluate(
       () =>
@@ -146,7 +147,7 @@ test("copied iframe code fits a narrow article and invalid daily dates are ignor
         window.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto("http://suido.test/embed/?daily=2026-02-30&grid=invalid&width=Infinity&level=-1");
+  await page.goto("/embed/?daily=2026-02-30&grid=invalid&width=Infinity&level=-1");
   await expect(page.locator("suido-board svg")).toBeVisible();
   await expect(page.locator("suido-board")).not.toHaveAttribute("daily", /.*/);
   await expect(page.locator("suido-board")).toHaveAttribute("grid", "7x7");
@@ -154,7 +155,7 @@ test("copied iframe code fits a narrow article and invalid daily dates are ignor
 
 test("a copied setup keeps hints off after a reload", async ({ page }) => {
   await serve(page);
-  await page.goto("http://suido.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage suido-board svg")).toBeVisible();
   await page
     .locator("#bld-groups details")

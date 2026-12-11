@@ -17,11 +17,11 @@ const TYPES = {
   ".svg": "image/svg+xml",
 };
 
-/** Serve `site/` to a page at http://suido.test/. */
+/** Serve `site/` to a page at the configured test origin. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://suido.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -38,7 +38,7 @@ export async function open(page, query = "") {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://suido.test/${query}`);
+  await page.goto(`/${query}`);
   await ready(page);
   return errors;
 }
@@ -132,13 +132,13 @@ export async function bare(page, html, { lang = "en" } = {}) {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.route("http://suido.test/bare.html", (route) =>
+  await page.route("/bare.html", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px;background:#2f5d4a;color:#fff;font-family:system-ui}</style></head><body>${html}<script type="module">import "./dist/element-define.js";</script></body></html>`,
     }),
   );
-  await page.goto("http://suido.test/bare.html");
+  await page.goto("/bare.html");
   await page.waitForFunction(() => customElements.get("suido-board") !== undefined);
   return errors;
 }
