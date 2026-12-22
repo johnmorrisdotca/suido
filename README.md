@@ -5,6 +5,9 @@
 <p align="center"><strong>A pipe puzzle for JavaScript and TypeScript.</strong><br>
 Turn the pieces until the water from the pump reaches every drain and nothing is left open. 3,520 fixed levels from easy to hard, in 5×5 to 28×28 and four long pipe shapes, each with exactly one answer, with walls, locked pieces, wrap-around edges, several pumps, drains and inlet-to-outlet paths, and boards of your own with big pieces that fill four squares and squares of four pieces that turn together. Boards as short codes, a solver that counts answers, a seeded generator whose every board has exactly one, a difficulty from 1 to 100 within each size, and the water drawn as SVG that flows along the pipes as they join, played by tap, mouse and keyboard in any page with one call or one tag. No dependencies.</p>
 
+<p align="center"><strong>JavaScript と TypeScript 向けのパイプパズルです。</strong><br>
+ポンプの水がすべての排水口に届き、どこにも開いた端が残らないように駒を回します。固定レベルは3,520問で、やさしいものから難しいものまで、5×5から28×28と4種類の細長い形があり、どれも解答は1つだけです。壁、固定駒、端がつながる盤、複数のポンプ、排水口、入口から出口への道があり、自分で作る盤では、4マスを使う大きな駒や、いっしょに回る4つの駒の正方形も使えます。短いコードの盤、解答の数を数えるソルバー、解答が必ず1つになるシード付きのジェネレーター、大きさごとの1から100の難しさがあり、水はつながったパイプに沿って流れる SVG で描きます。どのページでも、呼び出し1つかタグ1つで、タップ、マウス、キーボードで遊べます。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/suido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/suido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/suido"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/suido?color=2f5d4a"></a>
@@ -24,14 +27,14 @@ Turn the pieces until the water from the pump reaches every drain and nothing is
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/hero-desk-light.webp" alt="Level 95 of the 9 by 9 levels, solved, on a desk: the page's header with Docs, the difficulty marks above the board, a square of pale tiles with blue pipes and round drains, all filled with water, and the buttons under it." width="720">
 </picture>
-<br><em>A solved level on a desk: the water from the pump has reached every drain.</em>
+<br><em>A solved level on a desk: the water from the pump has reached every drain.<br>パソコン画面で解けたレベル：ポンプの水がすべての排水口に届いています。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/hero-phone-light.webp" alt="A long 8 by 14 level on a phone, in Japanese, the pipes part way filled with water, a padlock on one piece." width="220">
 </picture>
-<br><em>A long level on a phone, in Japanese, in the device's light or dark.</em>
+<br><em>A long level on a phone, in Japanese, in the device's light or dark.<br>スマートフォンの細長いレベル。日本語表示で、端末のライトとダークに合わせます。</em>
 </td>
 </tr>
 </table>
@@ -43,7 +46,9 @@ that meets nothing. You win when the water reaches everything it should and
 nothing leaks. It is in [the demo](https://johnmorrisdotca.github.io/suido/),
 with nothing to install.
 
-## In 30 seconds
+Suido は、昔からあるパイプ回しのパズルをタップで遊べるようにしたものです。どのマスにもパイプの駒があり、動かすことはできず、回すことだけできます。水はポンプから出て、向かい合う開口部を通って流れ、何にもつながっていない開口部からは漏れます。水が届くべきところすべてに届き、どこからも漏れなければ成功です。[デモ](https://johnmorrisdotca.github.io/suido/)で、何もインストールせずに遊べます。
+
+## In 30 seconds / 30秒で
 
 ```sh
 npm install @johnmorrisdotca/suido
@@ -70,33 +75,28 @@ checkSuidoAnswer(rows[11][0], levelAnswer(rows[11])!);      // level 12: its boa
 makeSuido({ size: 8, kind: "inlet-outlet", locked: 3, walls: 4, seed: 7 });   // a board of your own, with twists
 ```
 
-## Who it is for
+## Who it is for / こんな人向け
 
 - **Puzzle sites and apps** that want the puzzle with the rules already right:
   boards that can be made on the fly from a seed and are each guaranteed one
   answer, a check a server can trust, and a drawing whose water flows.
+  **パズルのサイトやアプリ**：ルールが最初から正しく作られたパズルがほしい場合に向いています。シードからその場で盤を作れて、どの盤にも解答が必ず1つだけあります。サーバーで信頼できる確認と、水が流れる描画もあります。
 - **Anyone making pipe puzzles of their own**, who wants a solver that counts
   answers, a generator that makes boards with exactly one, and a measure of how
   hard each is.
+  **自分でパイプパズルを作る人**：解答の数を数えるソルバー、解答が1つだけの盤を作るジェネレーター、それぞれの難しさを測る仕組みがほしい場合に向いています。
 
-## Features
+## Features / 機能
 
-- **Fixed, numbered levels.** Thousands of boards in sixteen sizes (5×5 to 14×14, three long pipe shapes, and the huge 20×20, 28×28 and long 20×50), each with exactly one answer, easy to hard, in blocks of sixteen that open one after another. See [Levels](#levels).
-- **Huge boards, played on a phone.** Up to 1,000 pieces, drawn as SVG that flows, zoomed and moved about by a pinch, a drag, the wheel and three buttons, with a tap still a tap. See [Playing it in a page](#playing-it-in-a-page).
-- **A level of the day**, the same for everybody, from the date alone: `dailySuidoLevel(size, date)`. No server, no seed.
-- **Twists a level declares**: drains, several pumps, locked pieces, walls, wrap-around edges and inlet-to-outlet paths, as options of the generator too.
-- **Big pieces and blocks that turn as one**, in boards of your own and in a set of 64 levels with big pieces among the ordinary ones: a big piece fills four squares and holds one, two or three separate pipes, in 699 shapes; a block is four ordinary pieces a tap turns together. See [The pieces](#the-pieces).
-- **A generator and a solver.** A seeded generator whose every board has exactly one answer, a solver that counts answers, and a difficulty from 1 to 100 within each size.
-- **A check a server can trust.** `checkSuidoAnswer` reads a finished board in O(cells), with no search, and says the first thing wrong.
-- **Boards and games as short strings**, so a board, its answer and a game half played can be kept in a database column.
-- **The water flows.** The board is drawn as SVG text in an entry of its own and painted in place, so the water runs along the pipes and back out of one turned away.
-- **Played in any page** by tap, mouse and keyboard, with a hint, Start over and the twists as chips, as one function call (`mountSuido`) or one tag (`<suido-board>`).
-- **English, Japanese and French** in the board's words; English and Japanese in the demo.
-- **No dependencies**, no network requests, no sound, and nothing stored outside the page it is in.
+Levels, huge boards, twists, big pieces, the generator, the server check and playing in any page are described one by one in [features.md](docs/guides/features.md).
 
-### What's in it
+レベル、大きい盤、追加ルール、大きな駒、ジェネレーター、サーバーでの確認、ページで遊ぶ機能は、次のガイドで1つずつ説明しています：[日本語版](docs/guides/ja/features.md)。
+
+### What's in it / 内容
 
 Each picture is a numbered level from [the demo](https://johnmorrisdotca.github.io/suido/), taken with `pnpm screenshots:readme` in light and dark, its water part way. The twists are taught at the 31st, 47th, 63rd, 79th, 95th and 111th level of every size.
+
+どの画像も[デモ](https://johnmorrisdotca.github.io/suido/)の番号付きレベルで、`pnpm screenshots:readme` を使ってライトとダークで撮り、水が途中まで流れた状態です。追加ルールは、どの大きさでも31、47、63、79、95、111番目のレベルで学びます。
 
 <table>
 <tr>
@@ -105,21 +105,21 @@ Each picture is a numbered level from [the demo](https://johnmorrisdotca.github.
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/network-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/network-desk-light.webp" alt="A network level, the water part way along its pipes." width="300">
 </picture>
-<br><em><strong>A network</strong>: every piece must be wet and nothing may run out.</em>
+<br><em><strong>A network</strong>: every piece must be wet and nothing may run out.<br><strong>ネットワーク</strong>：すべての駒に水を通し、どこからも漏らしません。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/drains-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/drains-desk-light.webp" alt="A drains level: a few pipes and round drains, the water running from the pump to each." width="300">
 </picture>
-<br><em><strong>Drains</strong>: only the drains must be reached; spare pieces may face any way.</em>
+<br><em><strong>Drains</strong>: only the drains must be reached; spare pieces may face any way.<br><strong>排水口</strong>：排水口にだけ水が届けばよく、余りの駒はどの向きでもかまいません。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/several-pumps-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/several-pumps-desk-light.webp" alt="A level with several pumps, each feeding its own pipes." width="300">
 </picture>
-<br><em><strong>Several pumps</strong>: each feeds its own pipes.</em>
+<br><em><strong>Several pumps</strong>: each feeds its own pipes.<br><strong>複数のポンプ</strong>：それぞれが自分のパイプに水を流します。</em>
 </td>
 </tr>
 <tr>
@@ -128,21 +128,21 @@ Each picture is a numbered level from [the demo](https://johnmorrisdotca.github.
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/locked-pieces-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/locked-pieces-desk-light.webp" alt="A level with locked pieces, each marked by a small padlock." width="300">
 </picture>
-<br><em><strong>Locked pieces</strong> cannot be turned; a padlock marks each.</em>
+<br><em><strong>Locked pieces</strong> cannot be turned; a padlock marks each.<br><strong>固定駒</strong>は回せません。鍵の印が付いています。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/walls-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/walls-desk-light.webp" alt="A level with walls: thick bars across some edges, which the water cannot cross." width="300">
 </picture>
-<br><em><strong>Walls</strong>: water cannot cross some edges.</em>
+<br><em><strong>Walls</strong>: water cannot cross some edges.<br><strong>壁</strong>：水が越えられない境目があります。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/wrap-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/wrap-desk-light.webp" alt="A level with wrap-around edges, drawn with a dashed red rim." width="300">
 </picture>
-<br><em><strong>Wrap</strong>: a pipe leaving one side comes in at the other.</em>
+<br><em><strong>Wrap</strong>: a pipe leaving one side comes in at the other.<br><strong>端がつながる</strong>：片側から出たパイプは反対側から入ります。</em>
 </td>
 </tr>
 <tr>
@@ -151,30 +151,32 @@ Each picture is a numbered level from [the demo](https://johnmorrisdotca.github.
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/inlet-to-outlet-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/inlet-to-outlet-desk-light.webp" alt="An inlet-to-outlet level: one pump, one drain, a single path between them, decoys left dry." width="300">
 </picture>
-<br><em><strong>Inlet to outlet</strong>: one path, no branch; decoys stay dry.</em>
+<br><em><strong>Inlet to outlet</strong>: one path, no branch; decoys stay dry.<br><strong>入口から出口へ</strong>：枝分かれのない一本の道。おとりは乾いたままです。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/long-board-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/long-board-desk-light.webp" alt="A long board, eight columns by fourteen rows." width="300">
 </picture>
-<br><em><strong>A long board</strong>: 8×14, one of four long shapes.</em>
+<br><em><strong>A long board</strong>: 8×14, one of four long shapes.<br><strong>細長い盤</strong>：4種類ある細長い形の1つ、8×14です。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/huge-board-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/huge-board-desk-light.webp" alt="A huge board of twenty by twenty pieces." width="300">
 </picture>
-<br><em><strong>A huge board</strong>: up to 1,000 pieces, zoomed by a pinch.</em>
+<br><em><strong>A huge board</strong>: up to 1,000 pieces, zoomed by a pinch.<br><strong>大きい盤</strong>：最大1,000個の駒。ピンチで拡大します。</em>
 </td>
 </tr>
 </table>
 
 [Build a fixed or daily puzzle embed](https://johnmorrisdotca.github.io/suido/builder.html). Use `grid` and `daily` for the puzzle, `size` and `width` for display, and `theme` and `label` for presentation. The [embed guide](docs/embeds.md) covers properties and event messages.
 
-## Use it in your project
+[固定パズルや日替わりパズルの埋め込みを作る](https://johnmorrisdotca.github.io/suido/builder.html)ページもあります。パズルは `grid` と `daily`、表示の大きさは `size` と `width`、見せ方は `theme` と `label` で指定します。プロパティとイベントのメッセージは[埋め込みガイド](docs/embeds.md)で説明しています。
 
-### Install under another name
+## Use it in your project / プロジェクトで使う
+
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install pipe-puzzle@npm:@johnmorrisdotca/suido
@@ -185,7 +187,7 @@ import { cellChar } from "pipe-puzzle";
 console.log(cellChar(3));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/suido
@@ -201,13 +203,13 @@ yarn add @johnmorrisdotca/suido
 
 A page with no bundler loads the board as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、CDN から盤をタグとして読み込みます。メジャーバージョンを指定するので、使い方が変わるリリースは自分で選んで取り入れられます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/suido@1/dist/element-define.js"></script>
 ```
 
-Suido is three things, each usable without the others: **the puzzle** (boards, rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text and the painter of the water), and **the page** (a mounted board or a tag). The table under [Playing it in a page](#playing-it-in-a-page) says which entry holds which. The examples play 7×7, level 12.
-
-### 1. The API alone, on a server
+### 1. The API alone, on a server / サーバーで API だけを使う
 
 ```ts no-check
 import { checkSuidoAnswer } from "@johnmorrisdotca/suido";
@@ -222,7 +224,9 @@ levelAnswer(row);                                   // what the player's answer 
 
 Importing the main entry on a server is safe: it touches no page.
 
-### 2. One tag, no bundler
+サーバーでメインのエントリーを読み込んでも安全です。ページには一切触れません。
+
+### 2. One tag, no bundler / タグ1つだけ、バンドラーなし
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/suido@1/dist/element-define.js"></script>
@@ -232,9 +236,11 @@ Importing the main entry on a server is safe: it touches no page.
 </script>
 ```
 
-### 3. A bundler, and a framework
+### 3. A bundler, and a framework / バンドラーとフレームワーク
 
 `import "@johnmorrisdotca/suido/element/define"` once, in code that runs in the browser (or on a server: it registers nothing there), and `<suido-board>` is a tag like any other. The tag draws itself in the page's own DOM, so the page's CSS reaches it. Its attributes are read again when they change, and it speaks through DOM events (`suido-change`, `suido-turn`, `suido-hint`, `suido-turning`, `suido-solve`) that carry a `detail`.
+
+ブラウザで実行するコードで、`import "@johnmorrisdotca/suido/element/define"` を一度読み込みます（サーバーで読み込んでも何も登録しません）。すると `<suido-board>` はほかのタグと同じように使えます。このタグはページ自体の DOM に描くので、ページの CSS が適用されます。属性は変わるたびに読み直され、`detail` を持つ DOM イベント（`suido-change`、`suido-turn`、`suido-hint`、`suido-turning`、`suido-solve`）で知らせます。
 
 ```tsx
 // React 19: examples/react/Level.tsx
@@ -269,32 +275,25 @@ withDefaults(defineProps<{ grid?: string; level?: number }>(), { grid: "7x7", le
 <suido-board {grid} {level} hints></suido-board>
 ```
 
-Each way of using it is a file in [`examples/`](./examples), built, type-checked or run against the package as npm packs it (`pnpm test:usage`), and its guide holds the same text word for word: [script tag](./docs/guides/html-and-cdn.md), [iframe](./docs/guides/embed-in-an-iframe.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte and Angular](./docs/guides/frameworks.md), [TypeScript and Node](./docs/guides/typescript-and-node.md).
+The package is typed, has no dependencies, and only the define entry has an effect. The cookbook is under [Examples](#examples--使用例).
 
-Next.js and other server-rendering frameworks (the define entry is safe to import on a server, or call `mountSuido` in an effect) are in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md); `pnpm test:frameworks` builds those recipes from the packed tarball, for each of the five, in Chromium and WebKit.
+このパッケージには型が付いていて、依存パッケージはなく、読み込むだけで何かをするのは define エントリーだけです。そのほかの作例は[使用例](#examples--使用例)にあります。
 
-The package is typed, has no dependencies, and only the define entry has an effect. The cookbook is under [Examples](#examples).
+Where each example file is, and how Next.js and other server rendering work, is in [more-examples.md](docs/guides/more-examples.md).
 
-## Examples
+各例のファイルの場所と、Next.js などのサーバーレンダリングでの使い方は次のガイドにあります：[日本語版](docs/guides/ja/more-examples.md)。
+
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The puzzle needs no page and no network, so most of these run under Node.
 
-### A page with nothing else
+実行できる TypeScript と JavaScript のコードはすべて、ビルドしたパッケージに対して型を確認し、`pnpm test:readme` で実行します。そのため `// →` の後ろは、コードが実際に出力する内容です。パズルにはページもネットワークもいらないので、ほとんどの例は Node で動きます。
 
-Save this as a file and open it: one script and one tag. Level 12 of the 7×7 levels is the same board for every player on every day:
-
-```html
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A pipe puzzle</title>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/suido@1/dist/element-define.js"></script>
-<suido-board size="7x7" level="12" chips hints></suido-board>
-```
-
-### Make a board
+### Make a board / 盤を作る
 
 `makeSuido` makes a board from a seed with exactly one answer, and says how hard it is among the boards of its size. The same options and seed make the same board in every browser and every Node:
+
+`makeSuido` は、解答が1つだけの盤をシードから作り、同じ大きさの盤の中での難しさを返します。同じオプションとシードなら、どのブラウザでも、どの Node でも同じ盤になります。
 
 ```ts
 import { makeSuido } from "@johnmorrisdotca/suido";
@@ -305,26 +304,11 @@ console.log(made.difficulty);    // → 44
 console.log(made.answer);        // → 5x5:CeacE696955E3ad3bc69ia93I
 ```
 
-### Play it, a tap at a time
-
-A game is plain data. A tap turns a piece a quarter; the water is worked out from the pieces as they face now. Following the package's hints, one tap at a time, solves the board:
-
-```ts
-import { flowOf, hintFor, isGameSolved, makeSuido, newGame, tapsToAnswer, turnAt } from "@johnmorrisdotca/suido";
-
-const made = makeSuido({ size: 5, difficulty: 40, seed: 7 });
-let game = newGame(made.code)!;
-console.log(isGameSolved(game), flowOf(game.start, game.masks).wet.filter(Boolean).length);   // → false 1
-console.log(tapsToAnswer(game, made.solution));                                              // → 20
-for (let hint = hintFor(game, made.solution); hint !== null; hint = hintFor(game, made.solution)) game = turnAt(game, hint);
-console.log(isGameSolved(game), game.turns);                                                  // → true 28
-```
-
-`tapsToAnswer` is the par: the fewest taps from where the board stands. The hints do not know it, and take a few more.
-
-### Check an answer on a server
+### Check an answer on a server / サーバーで解答を確かめる
 
 `checkSuidoAnswer` reads a finished board in O(cells), with no search, and says the first thing wrong. A server holds the board's code, and trusts nothing the browser says about how it was played:
+
+`checkSuidoAnswer` は、完成した盤を探索せずに O(マス数) で読み、最初に見つかった間違いを返します。サーバーは盤のコードを持ち、遊び方についてブラウザが伝える内容は信用しません。
 
 ```ts
 import { checkSuidoAnswer, gameCode, makeSuido, newGame } from "@johnmorrisdotca/suido";
@@ -336,9 +320,11 @@ console.log(checkSuidoAnswer(made.code, gameCode(newGame(made.code)!)));
 console.log(checkSuidoAnswer(made.code, "nonsense"));               // → { ok: false, reason: 'the answer is not a Suido code' }
 ```
 
-### A fixed level, and its one answer
+### A fixed level, and its one answer / 固定レベルと唯一の解答
 
 The levels are fixed and numbered, so a time on level 12 of a size can be compared with anybody's. A size is its own import, loaded when asked for; a row is `[board, turns, twists]`:
+
+レベルは固定で番号が付いているので、ある大きさのレベル12のタイムは誰とでも比べられます。大きさごとに別々に読み込み、必要になったときに読みます。1行は `[盤, 回数, 追加ルール]` です。
 
 ```ts
 import { checkSuidoAnswer } from "@johnmorrisdotca/suido";
@@ -350,9 +336,11 @@ const row = rows[11];                                                // level 12
 console.log(checkSuidoAnswer(row[0], levelAnswer(row)!));            // → { ok: true }
 ```
 
-### Today's level
+### Today's level / 今日のレベル
 
 A pure function of the date and the size, the same for everybody on every machine, with no server and no seed. A day is counted in UTC:
+
+日付と大きさだけで決まる関数で、サーバーもシードもいらず、どの端末でも誰にとっても同じです。日付は UTC で数えます。
 
 ```ts
 import { dailySuidoLevel, suidoDay } from "@johnmorrisdotca/suido/levels";
@@ -361,9 +349,11 @@ console.log(dailySuidoLevel("7x7", "2026-10-06"), dailySuidoLevel("7x7", "2026-1
 console.log(suidoDay(new Date("2026-10-06T23:30:00Z")));                                     // → 2026-10-06
 ```
 
-### A board with twists
+### A board with twists / 追加ルールのある盤
 
 A board of your own can combine the twists a level declares, and `twistsOf` reads them back:
+
+自分で作る盤には、レベルが持つ追加ルールを組み合わせて指定できます。`twistsOf` でその内容を読み取れます。
 
 ```ts
 import { makeSuido, twistsOf } from "@johnmorrisdotca/suido";
@@ -373,56 +363,11 @@ console.log(twistsOf(made.layout));                // → [ 'locked', 'walls', '
 console.log(made.code.slice(0, 6));                // → 6x6i:
 ```
 
-### The board as an image
+### A look of your own / 自分好みの見た目
 
-`drawSuido` returns SVG text; `paintSuido` writes the water onto it in place, so the water is seen to run:
+Every colour is a CSS variable on `.suido`, set by the page; the table is under [Theming](#theming--見た目の変更):
 
-```ts
-import { makeSuido, newGame } from "@johnmorrisdotca/suido";
-import { drawSuido } from "@johnmorrisdotca/suido/draw";
-
-const game = newGame(makeSuido({ size: 5, seed: 7 }).code)!;
-const svg = drawSuido(game.start, { masks: game.masks });
-console.log(svg.startsWith("<svg"), svg.length > 1000);     // → true true
-```
-
-### Keep a game half played
-
-`gameProgress` is a short string a database column can hold, and `gameFromProgress` is the game it comes back as:
-
-```ts
-import { gameFromProgress, gameProgress, makeSuido, newGame, turnAt } from "@johnmorrisdotca/suido";
-
-const made = makeSuido({ size: 5, difficulty: 40, seed: 7 });
-const game = turnAt(newGame(made.code)!, 3);
-const kept = gameProgress(game);
-console.log(kept);                                          // → 0001000000000000000000000:1
-console.log(gameFromProgress(made.code, kept)?.turns);      // → 1
-```
-
-### Mount a board and listen
-
-`mountSuido` is the tag as a function call; it keeps the turns, the hint, Start over and the chips for you, and says what happens as events. A board is its code, and its one answer is what Hint and the par need:
-
-```ts no-run
-import { mountSuido } from "@johnmorrisdotca/suido/play";
-import { levelAnswer, loadSuidoLevels } from "@johnmorrisdotca/suido/levels";
-
-const rows = await loadSuidoLevels("8x8");
-const row = rows[30];                                  // level 31: the level that teaches drains
-const board = mountSuido(document.getElementById("board")!, {
-  code: row![0],
-  answer: levelAnswer(row!)!,
-  hints: true,
-  chips: true,
-  onSolve: ({ code, turns }) => fetch("/solves", { method: "POST", body: JSON.stringify({ code, turns }) }),
-});
-board?.restart();                                      // the same board again, fresh
-```
-
-### A look of your own
-
-Every colour is a CSS variable on `.suido`, set by the page; the table is under [Theming](#theming):
+色はすべて `.suido` の CSS 変数で、ページ側で設定します。一覧は[見た目の変更](#theming--見た目の変更)にあります。
 
 ```css
 suido-board .suido {
@@ -431,334 +376,184 @@ suido-board .suido {
 }
 ```
 
-## The puzzle
+Playing a board a tap at a time, a page with nothing else, the board as an image, a game kept half played and mounting a board are in [more-examples.md](docs/guides/more-examples.md).
 
-A board is a grid of cells. Each holds a piece, which opens on some of its four
-sides: an **end** (one side), a **straight** (two opposite), an **elbow** (two
-that meet), a **T** (three) or a **cross** (four), or is bare ground. A tap turns
-a piece a quarter, clockwise or the other way; a piece is never moved or
-changed. Water comes in at the **pumps**. It goes from a piece into the next
-wherever the two openings meet, and **runs out** of any opening of a wet piece
-that meets nothing: the edge of the board, bare ground, or a piece that does not
-open back. The board is solved when the water reaches what its kind asks and
-nothing runs out.
+1回ずつタップして遊ぶ例、何もないページ、盤の画像化、遊びかけの保存、盤の設置の例があります：[日本語版](docs/guides/ja/more-examples.md)。
 
-- **Network** (the default): every piece must be wet, and nothing may run out.
-  Every cell holds a piece.
-- **Drains**: every drain must be reached, and nothing wet may run out. Pieces the
-  water does not reach are *spares*: they may be left dry and face any way, so a
-  spare is a thing to see past. A drains board has bare ground too.
+## The puzzle / パズルのルール
 
-Either way a board has **exactly one answer**: the generator makes only boards the
-solver proves have one (for a drains board, one network of wet pieces; a spare
-facing another way is not another answer).
+How a board works, the kinds of board, every option, board codes, difficulty and how boards are made are in [the-puzzle.md](docs/guides/the-puzzle.md).
 
-Options, any of which may be combined (each is a *twist*, and a level declares the ones it has: see [Levels](#levels)):
+盤のしくみ、盤の種類、すべてのオプション、盤のコード、難しさ、盤の作り方は次のガイドにあります：[日本語版](docs/guides/ja/the-puzzle.md)。
 
-- **Drains**: the kind above, where only the drains must be reached.
-- **Several pumps**: each feeds its own pipes, which may meet.
-- **Locked pieces**: some pieces cannot be turned. They are given facing the way the answer has them, and a padlock marks each.
-- **Walls**: water cannot cross some of the edges between cells, so a pipe open towards one runs out of it.
-- **Wrap**: the edges join, so a pipe leaving one side comes in at the other.
-- **Inlet to outlet**: the third kind. One pump at the top left and one drain at the bottom right, and the water must run between them in one path with no branch (every wet piece opens on two sides); the other pieces are decoys and stay dry.
-- **Big pieces**: some pieces are big. A big piece fills four squares, a two-by-two, and holds one, two or three separate pipes, up to eight openings in all; a tap turns the whole piece a quarter, where it stands. See [The pieces](#the-pieces).
-- **Block turns**: some squares of four ordinary pieces turn as one. A tap on any of the four turns all four a quarter: each piece moves round to the next place and turns with it, and none can be turned alone. A ring where the four meet says so.
-- **Any shape**: boards from 2×2 to 64×64, and not only square.
-- **A difficulty**, 1 to 100 among the boards of the size.
-
-What other pipe games do, and which of it Suido took and left, is in [docs/TWISTS.md](docs/TWISTS.md).
-
-### The pieces
-
-[docs/PIECES.md](docs/PIECES.md) draws every piece the package has, with what each does: the five that are turned (an end, a straight, an elbow, a tee and a cross, and bare ground), a pump and a drain, a locked piece, a wall, edges that join, a block that turns as one, and the big pieces. `SUIDO_PIECE_GUIDE` lists them with a board for each, and `drawGuidePiece(piece)` draws it.
+### The pieces / 駒
 
 <p align="center"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/pieces-strip-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/pieces-strip-desk-light.webp" alt="Every small piece drawn: ground, an end, a straight, an elbow, a tee, a cross, a pump, a drain, a locked piece, a wall, edges that join and a block that turns as one." width="720">
-</picture><br><em>Every small piece.</em></p>
-
-A **big piece** is four cells that are one piece. Inside it the cells are joined wherever both open towards each other, so it holds one, two or three separate pipes: two pipes side by side never meet, a cross or a tee may sit inside it, and the water in one pipe never reaches another. That is 699 shapes up to turning, in 32 families (`BIG_SHAPES`, `BIG_FAMILIES`; `bigShapeOf(masks)` names one). `makeSuido({ bigs: 6, bigKinds: "all" })` draws from all of them, and `"simple"` and `"more"` from fewer.
+</picture><br><em>Every small piece.<br>すべての小さい駒。</em></p>
 
 <p align="center"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/big-pieces-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/big-pieces-desk-light.webp" alt="Thirteen big pieces: a snake, a hairpin, two pipes side by side, one corner inside another, a pipe through with a branch, and others with a cross, three pipes or a stub." width="720">
-</picture><br><em>Thirteen of the 699 big pieces.</em></p>
+</picture><br><em>Thirteen of the 699 big pieces.<br>699種類の大きな駒のうち13種類。</em></p>
 <p align="center"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/big-families-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/suido/main/docs/images/big-families-desk-light.webp" alt="One big piece of each of the 32 families, each captioned with its family and how many shapes it has." width="720">
-</picture><br><em>One big piece of each of the 32 families.</em></p>
+</picture><br><em>One big piece of each of the 32 families.<br>32の系統から1つずつの大きな駒。</em></p>
 
-## Levels
-
-```ts no-check
-import { loadSuidoLevels, SUIDO_SIZES, SUIDO_LEVEL_COUNTS, openSuidoLevels } from "@johnmorrisdotca/suido/levels";
-```
+## Levels / レベル
 
 Like its sibling [Tsunagi](https://github.com/johnmorrisdotca/tsunagi), Suido has fixed, numbered levels: level 12 at 7×7 is one board for everybody, so a time on it can be compared with anybody's.
 
-- **Sizes**: `5x5` to `14x14`, then three pipe shapes, `5x7`, `6x10` and `8x14` (width by height), then the huge boards: `20x20`, `28x28` and the long `20x50`. `SUIDO_SIZES` lists them and `SUIDO_LEVEL_COUNTS` says how many levels each has: 256 each for the thirteen of 14×14 and under, sixty-four (four blocks) for each huge one, 3,520 in all.
-- **A second set, with big pieces.** `loadSuidoBigLevels()` fetches sixty-four levels with 2×2 big pieces among the ordinary ones, scored 1 to 100 across sizes (`suidoBigScore(level)`).
-- **Easy to hard.** Every level is no easier than the one before, by `exactDifficultyOf`; `suidoMarks(size, level)` is the difficulty as 1 to 5, read without loading the size.
-- **Blocks of sixteen.** A block opens once every level of the block before is solved (`openSuidoLevels(size, solved)`, `nextSuidoLevel`, `blockOf`, `blockRange`), and from the second block the 15th level of a block teaches a twist and the 16th tests it (`suidoRole(size, level)`). How levels are stored, read, proved and made, the order and the blocks are in [docs/LEVELS.md](docs/LEVELS.md).
+兄弟パッケージの [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) と同じように、Suido には番号の付いた固定レベルがあります。7×7のレベル12は誰にとっても同じ盤なので、そのタイムは誰とでも比べられます。
 
-`twistsOf(layout)` reads the twists a board has (`drains`, `pumps`, `locked`, `walls`, `wrap`, `inlet-outlet`), for a chip on a level or a filter on a list.
+The sizes, the blocks, the level of the day and offering levels on a site are in [levels-and-play.md](docs/guides/levels-and-play.md).
 
-To offer the levels on a site: pick a size and a level number, load the size, read the row, play the board, and check what the player ends with against the row:
+大きさ、まとまり、今日のレベル、サイトでレベルを出す方法は次のガイドにあります：[日本語版](docs/guides/ja/levels-and-play.md)。
 
-```ts no-check
-const rows = await loadSuidoLevels("7x7");
-const [board, , twists] = rows[11];               // level 12
-const game = newGame(board)!;                     // play it; gameCode(game) is what the player ends with
-checkSuidoAnswer(board, gameCode(game));          // { ok: true } when it is solved
-```
+### Find by kind / 種類で探す
 
-A level is addressed by its size and its number (`"7x7"`, 12); a solve is kept by its board code, so it stays true if levels are ever added. A turn count to compare is `game.turns`, and `tapsToAnswer(newGame(board)!, levelSolution(row)!)` is the par.
+`@johnmorrisdotca/suido/catalogue` searches levels by tag.
+`@johnmorrisdotca/suido/catalogue` はタグでレベルを探します。
 
-### The level of the day
-
-```ts
-import { dailySuidoLevel, suidoDay } from "@johnmorrisdotca/suido/levels";
-
-dailySuidoLevel("7x7", new Date());      // a level number, 1 to 256: today's at 7×7
-dailySuidoLevel("7x7", "2026-10-01");    // the same level for that day, from its text
-suidoDay(new Date());                    // "2026-10-01": the day, counted in UTC
-```
-
-The levels are fixed, so the level of the day needs no seed and no server: it is a pure function of the date and the size, the same for everybody on every machine, which is what lets two people compare a time on it. A day is counted in UTC, so it turns over at the same moment worldwide. Each size has a level of its own, and every level of a size comes up once before any comes up again (the size's count of levels, in days). It ignores which blocks a player has opened: today's level is open to everybody. The demo's **Today** button opens it.
-
-## Board codes
-
-A board is one short string, and so is its answer:
-
-```text
-7x7dw:0b3a…      7 by 7, kind drains (d), edges join (w), then one character for each cell, row by row
-```
-
-A cell's character says which sides its piece opens on, as the number 0–15 (north 1,
-east 2, south 4, west 8): `0`–`9`, `a`–`f`. The same sixteen pieces are written `g`–`v`
-where the cell has a **pump**, and `A`–`P` where it has a **drain**. A code written
-from how the pieces face when the board is solved is the board's answer, and a
-site checks a solve by being sent that code.
-
-The flags are `d` (drains), `i` (inlet to outlet) and `w` (wrap). After the cells come four optional lists: locked pieces (`;l`), walls (`;w`), big pieces (`;b`) and blocks that turn as one (`;k`). Their order, the rules for a big piece or a block, and how an edge is numbered are in [docs/BOARD_CODES.md](docs/BOARD_CODES.md).
-
-
-## Drawing
+## Drawing / 描画
 
 The full reference and examples are in the linked guide. See [Drawing](./docs/drawing.md).
 
-## Playing it in a page
+詳しい説明と例は、リンク先のガイドにあります。[描画](./docs/drawing.md)をご覧ください。
 
-```ts no-check
-import { mountSuido } from "@johnmorrisdotca/suido/play";
-import { levelAnswer, loadSuidoLevels } from "@johnmorrisdotca/suido/levels";
+## Playing it in a page / ページで遊ぶ
 
-const rows = await loadSuidoLevels("7x7");
-const board = mountSuido(document.getElementById("here")!, {
-  code: rows[11]![0], answer: levelAnswer(rows[11]!)!,   // level 12: its board, and its one answer for the hint and the par
-  hints: true, chips: true,
-  onSolve: ({ code, turns }) => send(code, turns),     // `code` is what checkSuidoAnswer takes, with the board's own code
-});
-board?.restart(); board?.load({ code: other.code, answer: other.answer });
-```
+`mountSuido` and `<suido-board>`, with taps and keys, zoom, the options and the element's attributes, are in [levels-and-play.md](docs/guides/levels-and-play.md).
 
-A tap turns a piece a quarter clockwise; shift with a tap, or a right click, turns it the other way (or the other way round, with `turning: "anticlockwise"`); the arrows move between pieces and enter or space turns one, with shift the other way. A locked piece, bare ground and a cross are not turned. The water is drawn dry and then painted on the next frame, so the first flow is seen, and it runs back out of a pipe turned away. The board is one box in the board's own shape, and the lines of words under it keep the room they need, so nothing moves as pieces are turned or messages come and go.
+`mountSuido` と `<suido-board>` の使い方、タップとキー操作、拡大、オプション、要素の属性は次のガイドにあります：[日本語版](docs/guides/ja/levels-and-play.md)。
 
-A big board can be zoomed and moved about (a pinch, a drag, the wheel, or the Zoom out, Zoom in and Whole board buttons; `zoom: "off"` leaves it as it is), and under the board are a line saying how far the water has got, a line of turns and par, a line for a hint, and **Start over** and **Hint** buttons (`controls: false` removes them). `chips` adds a row with each twist the board has. Everything a button does is also a method on the handle (`restart`, `hint`, `turn`, `load`, `set`, `view`, `zoom`, `destroy`). The zoom, the controls and the chips are described in [docs/PLAYING_IN_A_PAGE.md](docs/PLAYING_IN_A_PAGE.md).
+## Guides / ガイド
 
-The options are `code` and `answer` (the board and its one answer, needed for Hint and the par), `progress`, `shown`, `turning`, `hints`, `controls`, `chips`, `zoom`, `language`, and the callbacks `onChange`, `onTurn`, `onHint`, `onTurning` and `onSolve`, which are also DOM events on the host (`suido-change`, `suido-turn`, `suido-hint`, `suido-turning`, `suido-solve`). What each does is in [docs/PLAYING_IN_A_PAGE.md](docs/PLAYING_IN_A_PAGE.md).
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [getting-started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | Install, make a board and play it<br>インストールして盤を作り、遊ぶ |
+| [rules](docs/guides/rules.md) · [日本語](docs/guides/ja/rules.md) | Pipe bits and water rules<br>パイプのビットと水の規則 |
+| [the-puzzle](docs/guides/the-puzzle.md) · [日本語](docs/guides/ja/the-puzzle.md) | The puzzle in full, board codes, difficulty and making boards<br>パズルの全ルール、盤のコード、難しさ、盤の作り方 |
+| [levels](docs/guides/levels.md) · [日本語](docs/guides/ja/levels.md) | Load fixed and daily levels<br>固定レベルと日替わりレベルの読み込み |
+| [levels-and-play](docs/guides/levels-and-play.md) · [日本語](docs/guides/ja/levels-and-play.md) | Levels and playing on a page<br>レベルと、ページで遊ぶ方法 |
+| [more-examples](docs/guides/more-examples.md) · [日本語](docs/guides/ja/more-examples.md) | More examples: a server, a picture, saving a game and more<br>そのほかの例：サーバー、画像、ゲームの保存など |
+| [drawing](docs/guides/drawing.md) · [日本語](docs/guides/ja/drawing.md) | Draw boards and pieces as SVG<br>盤と駒を SVG で描く |
+| [generation](docs/guides/generation.md) · [日本語](docs/guides/ja/generation.md) | Generate and prove a board<br>盤の生成と証明 |
+| [progress](docs/guides/progress.md) · [日本語](docs/guides/ja/progress.md) | Save and restore a game<br>ゲームの保存と復元 |
+| [html-and-cdn](docs/guides/html-and-cdn.md) · [日本語](docs/guides/ja/html-and-cdn.md) | A script tag from a CDN<br>CDN のスクリプトタグ |
+| [embed-in-an-iframe](docs/guides/embed-in-an-iframe.md) · [日本語](docs/guides/ja/embed-in-an-iframe.md) | The embed page in an iframe<br>iframe の埋め込みページ |
+| [embeds](docs/guides/embeds.md) · [日本語](docs/guides/ja/embeds.md) | The board element in a page<br>ページの盤の要素 |
+| [bundlers](docs/guides/bundlers.md) · [日本語](docs/guides/ja/bundlers.md) | Vite and webpack<br>Vite と webpack |
+| [frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte and Angular<br>React、Vue、Svelte、Angular |
+| [typescript-and-node](docs/guides/typescript-and-node.md) · [日本語](docs/guides/ja/typescript-and-node.md) | TypeScript and Node<br>TypeScript と Node |
+| [features](docs/guides/features.md) · [日本語](docs/guides/ja/features.md) | Each feature, one by one<br>機能を1つずつ説明 |
+| [reference](docs/guides/reference.md) · [日本語](docs/guides/ja/reference.md) | Entry points, every colour property and every limit<br>エントリーポイント、色のプロパティ、制限のすべて |
+| [development](docs/guides/development.md) · [日本語](docs/guides/ja/development.md) | Build, test and take the pictures<br>ビルド、テスト、画像の撮り方 |
+| [accessibility](docs/guides/accessibility.md) · [日本語](docs/guides/ja/accessibility.md) | Keyboard, screen reader, motion and contrast<br>キーボード、スクリーンリーダー、動き、コントラスト |
+| [architecture](docs/guides/architecture.md) · [日本語](docs/guides/ja/architecture.md) | How the package is put together<br>パッケージの構成 |
+| [troubleshooting](docs/guides/troubleshooting.md) · [日本語](docs/guides/ja/troubleshooting.md) | When something goes wrong<br>うまく動かないとき |
+| [upgrading](docs/guides/upgrading.md) · [日本語](docs/guides/ja/upgrading.md) | Moving to a newer version<br>新しいバージョンへの移行 |
 
-### The element
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/suido@1/dist/element-define.js"></script>
-<suido-board size="7x7" level="12"></suido-board>
-<suido-board code="5x5:…" answer="5x5:…" turning="anticlockwise" chips hints></suido-board>
-```
-
-Or `import "@johnmorrisdotca/suido/element/define"` in a bundle. Attributes, each read again when it changes: `size` with `level` (the package's own levels, fetched when asked) or `code` with `answer`; `progress`; `shown`; `turning`; `hints`; `controls="off"`; `chips`; `zoom="off"`; `lang`. A change of `turning`, `hints` or `lang` applies at once; a new board starts again. It fires the events above and has the methods `restart()` and `hint()`. Importing either entry on a server is safe.
-
-## Difficulty
-
-```ts no-check
-difficultyOf(layout, solution);   // 1 (the plainest of its size) to 100
-makeSuido({ size: 12, difficulty: 90 });
-```
-
-A board is measured five ways, each something a player meets (how little is plain at the first look, how many looks it takes, how much is still open when looking forces nothing more, how much the solver had to try and, in a drains board, how many spares), and each is ranked among a reference set of boards of the same size, kind and wrap, so a score is a board's place among its size's boards: about one in a hundred is each score, and 50 is a middling board. It does not compare across sizes. The measures, the weights and the reference sets are in [docs/DIFFICULTY.md](docs/DIFFICULTY.md).
-
-`makeSuido` with a `difficulty` makes boards, each from its own seed, until one is within
-`tolerance` (4) of it, or `attempts` (60) have been made, and gives the nearest; its `seed`
-is the one that made the board, so `makeSuido({ ...options, seed: made.seed })` makes it again.
-
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/suido/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/suido/api.html) preserves export anchors.
 
-### The calls to learn first
+[ドキュメント](https://johnmorrisdotca.github.io/suido/docs/)には、2か国語のガイド、サイト内検索、シグネチャ、引数、戻り値、確認済みの例があり、`pnpm docs:site` でソースから作ります。[API の索引](https://johnmorrisdotca.github.io/suido/api.html)は、エクスポートごとのアンカーをそのまま残しています。
 
-| Call | What it does |
-| --- | --- |
-| `makeSuido(options)` | A new board with exactly one answer, and how hard it is |
-| `newGame(code)`, `turnAt(game, cell, by)` | A game in play, and a tap, as pure functions that return new games |
-| `flowOf(layout, masks)`, `isGameSolved(game)` | The water: which cells are wet, and whether the board is solved |
-| `checkSuidoAnswer(board, answer)` | Whether an answer solves a board, in O(cells), for a server to trust |
-| `loadSuidoLevels(size)`, `levelAnswer(row)`, `dailySuidoLevel(size, date)` | The fixed, numbered levels, one size at a time, and the level of the day |
-| `hintFor(game, answer)`, `tapsToAnswer(game, answer)` | A piece to turn, and the par |
-| `drawSuido(layout, options)`, `paintSuido(svg, layout, masks, quarters)` | The board as SVG text, and the water written onto it in place |
-| `mountSuido(host, options)` and `<suido-board>` | A board played in an element, or in one tag |
+The calls to learn first and every entry point are in [reference.md](docs/guides/reference.md#the-calls-to-learn-first).
 
-### Entry points
+最初に覚える呼び出しと、すべてのエントリーポイントは次のガイドにあります：[日本語版](docs/guides/ja/reference.md#最初に覚える呼び出し)。
 
-| Import | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/suido` | the rules, the solver, the generator, the difficulty and the game |
-| `@johnmorrisdotca/suido/draw` | the drawing, its style and the painter |
-| `@johnmorrisdotca/suido/play` | `mountSuido`: a board played in any element by tap, mouse and keyboard, with its buttons, words, chips and events |
-| `@johnmorrisdotca/suido/element` | the `SuidoBoard` class behind `<suido-board>`, to extend or to define under another name |
-| `@johnmorrisdotca/suido/element/define` | defines `<suido-board>` on the page, for its effect |
-| `@johnmorrisdotca/suido/levels` | the levels loader, the counts, the blocks, the level of the day and what a level declares |
-| `@johnmorrisdotca/suido/levels-info` | all of that but the loader: the counts, the blocks, which levels are open, a row read, the marks and lessons and the level of the day, with no board in it, for a server that must not carry every size's data |
-| `@johnmorrisdotca/suido/levels-5x5`, `@johnmorrisdotca/suido/levels-6x6`, `@johnmorrisdotca/suido/levels-7x7`, `@johnmorrisdotca/suido/levels-8x8`, `@johnmorrisdotca/suido/levels-9x9`, `@johnmorrisdotca/suido/levels-10x10`, `@johnmorrisdotca/suido/levels-11x11`, `@johnmorrisdotca/suido/levels-12x12`, `@johnmorrisdotca/suido/levels-13x13`, `@johnmorrisdotca/suido/levels-14x14` | one square size's levels, as the data (`SUIDO_5X5` …), with nothing else loaded |
-| `@johnmorrisdotca/suido/levels-5x7`, `@johnmorrisdotca/suido/levels-6x10`, `@johnmorrisdotca/suido/levels-8x14`, `@johnmorrisdotca/suido/levels-20x50` | one pipe shape's levels (`SUIDO_5X7` …) |
-| `@johnmorrisdotca/suido/levels-big` | the sixty-four big-pieces levels (`SUIDO_BIG`): `loadSuidoBigLevels()` fetches them, and `levels-info` has their sizes, scores and lessons with no board |
-| `@johnmorrisdotca/suido/levels-20x20`, `@johnmorrisdotca/suido/levels-28x28` | one huge size's levels (`SUIDO_20X20`, `SUIDO_28X28`) |
-| `@johnmorrisdotca/suido/marks` | every level's difficulty marks and lessons, as data |
-
-### Every export
+### Every export / すべてのエクスポート
 
 The table of every function, constant and type, with what each does, is in [docs/API.md](docs/API.md), and every export of every entry point, with its signature and doc comment, is in the [API reference](https://johnmorrisdotca.github.io/suido/api.html).
 
-## Theming
+すべての関数、定数、型とその働きの表は [docs/API.md](docs/API.md) に、すべてのエントリーポイントの全エクスポートはシグネチャとドキュメントコメント付きで [API リファレンス](https://johnmorrisdotca.github.io/suido/api.html)にあります。
 
-Nothing here is branded. The drawing and the playable board are coloured by custom properties, and a page sets only the ones it wants different. The colours follow the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` forces one.
+## Theming / 見た目の変更
 
-**The drawing** (`drawSuido`, `drawSuidoThumb`), custom properties on `.suido`:
+Every colour property, with its light and dark values, is in [reference.md](docs/guides/reference.md#theming).
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--sd-line` | the board behind the cells, which shows as the lines between them | `#d9d1bf` | `#171a18` |
-| `--sd-ground` | a cell's ground | `#fbf8f1` | `#262a27` |
-| `--sd-edge` | the dark outline round a pipe | `#3b4148` | `#0c0f11` |
-| `--sd-pipe` | a pipe with no water in it | `#aeb7c0` | `#838c95` |
-| `--sd-water` | the water | `#1b8fe3` | `#4db6ff` |
-| `--sd-source` | a pump | `#1b5fa6` | `#2f7fcf` |
-| `--sd-bowl` | a drain's bowl | `#3b6a7e` | `#6aa4bd` |
-| `--sd-leak` | an open end, and the dashed rim of a board that wraps | `#e04a2f` | `#ff6a4d` |
-| `--sd-focus` | the ring on a piece the keyboard is on | `#b5452c` | `#ffb199` |
-| `--sd-hint` | the ground of the piece a hint lit | `#f6dc8a` | `#5a4a1a` |
-| `--sd-solved` | the ground of a solved board | `#e8f3ec` | `#20332a` |
-| `--sd-wall` | a wall | `#7a4f2c` | `#c99a64` |
-| `--sd-lock` | a padlock and the frame of a locked piece | `#8a6a2e` | `#d9b565` |
-| `--sd-plate` | the plate under a big piece | `#ebe2cc` | `#323830` |
-| `--sd-plate-edge` | the rim of a plate, solid or dashed | `#8d8467` | `#7d8a75` |
-| `--sd-plate-solved` | the plate of a big piece on a solved board | `#dcebdc` | `#2b4034` |
-| `--sd-pivot` | the ring and arrow where a block turns | `#b5452c` | `#ff8a6b` |
-| `--sd-step` | how long the water takes through one cell: a time, not a colour, and set for you from the board's depth | `80ms` | the same |
+色のプロパティと、ライトとダークの値の一覧は次のガイドにあります：[日本語版](docs/guides/ja/reference.md#見た目の変更)。
 
-**The playable board** (`mountSuido` and `<suido-board>`) wears the drawing's properties, and six of its own on `.suido-play`:
-
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--sdp-ink` | text and the pressed button | `#1f2320` | `#ece8dc` |
-| `--sdp-muted` | the line of turns, par and hints | `#6b6f68` | `#a09d93` |
-| `--sdp-rule` | borders | `#ddd6c6` | `#3a3d38` |
-| `--sdp-surface` | the buttons and chips | `#fbf8f1` | `#1d201e` |
-| `--sdp-accent` | what a hint says | `#b5452c` | `#ff8a6b` |
-| `--sdp-good` | the status line once the board is solved | `#2f7a4f` | `#6fcf97` |
-
-```css
-suido-board, .suido, .suido-play { --sd-water: #0f7fd0; --sd-leak: #c2331a; --sdp-accent: #8a1c1c; }
-```
-
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](./demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The drawing's parts carry classes and data attributes (`sd-cell`, `sd-pipe`, `sd-wall`, `sd-lock`, `sd-plate`, `sd-pivot`, `data-wet`, `data-role`, `data-locked`, `data-block`) for anything a property cannot reach.
-
-## Limits
+## Limits / 制限
 
 Held by tests; the named ones are exported.
 
-| Limit | Value | Where |
-| --- | --- | --- |
-| Sizes of a level | the sixteen of `SUIDO_SIZES`: 5×5 to 14×14, 5×7, 6×10 and 8×14, and the huge 20×20, 28×28 and 20×50 | `SUIDO_SIZES`, `SUIDO_LEVEL_COUNTS` |
-| Levels | each size's own, in blocks of sixteen: 256 a size, sixty-four for a huge one | `SUIDO_LEVEL_COUNTS`, `SUIDO_BLOCK` |
-| A board's side | 2 to 64 cells, and not below 3 for a board that wraps or an inlet-outlet one | `MAX_SIDE` |
-| Big pieces and blocks | a square of four cells, never across an edge, overlapping or holding a pump; only a network has them | `bigs` and `blocks` options |
-| Zoom | up to six times the whole board, offered where a piece is under 22 pixels across | `SUIDO_MOST_ZOOM`, `needsZoom` |
-| Pumps | at least one, and no more than one for every six cells; an inlet-outlet board has exactly one | the `sources` option |
-| Difficulty | 1 to 100 among the boards of the size, kind and wrap | `difficultyOf` |
-| Making to a difficulty | up to 60 boards, until one is within 4 of it | the `attempts` and `tolerance` options |
-| A seed | any whole number; it is read as an unsigned 32-bit one | `seededRandom` |
-| Answers counted | two, so that "many" costs no more than "two" | the `limit` argument of `solve` and `countSolutions` |
-| The solver's work | 200,000 positions, then it says it cannot say | the `budget` argument of `solve` and `countSolutions` |
-| A day | `YYYY-MM-DD`, counted in UTC | `isSuidoDay` |
+これらはテストで確かめています。名前のあるものはエクスポートしています。
 
-A generator runs only when asked. The check never searches: it is linear in the board's size.
+Each limit, its value and where it is set are in [reference.md](docs/guides/reference.md#limits).
 
-## Accessibility
+制限ごとの値と指定場所は次のガイドにあります：[日本語版](docs/guides/ja/reference.md#制限)。
+
+## Accessibility / アクセシビリティ
 
 A pipe puzzle is played by sight, by touch and by keyboard, and the mounted board and the tag carry all three.
 
-- **The keyboard plays it.** Every piece is a focusable cell with a name: Tab lands on one piece, the arrow keys move between pieces, and Enter or Space turns one a quarter (with Shift, the other way). The ring on the piece the keyboard is on is `--sd-focus`. A locked piece is `aria-disabled`.
-- **A screen reader hears every cell.** Each piece's label says its row and column and what it is and does (its pipe, whether it is wet, locked, a pump or a drain), in English or Japanese by the page's `lang`; the board is labelled with its size ("Suido board, 6 by 6"); and the status and the note under it are polite live regions that say what a tap did and when the board is solved.
-- **Not by colour alone.** Water is blue and dry pipe grey, and so is distinguished by lightness as well; an open end shows a drip, a locked piece a padlock, a wall a bar, a drain a bowl and a pump a drop, so no state rests on hue.
-- **Motion.** The water runs along the pipes at a pace set from the board's depth. Under a request for reduced motion the water is stilled (`--sd-step: 0ms`, with no transition), and the board is correct at once.
-- **Large boards.** Where the pieces would be under 22 pixels across, a Zoom out, Zoom in and Whole board button bar appears, and the board answers a pinch, a drag and the wheel; a tap is still a tap.
-- **Touch targets.** The board's own buttons are large; the pieces of a very large board are small, and that is what the zoom bar is for.
-- **Colour and contrast.** Every colour is a CSS variable with a light and a dark default (see [Theming](#theming)), so a page can raise contrast. The defaults have not been measured against a contrast standard.
-- **Known to fall short.** A screen reader hears the board as a grid of buttons, and not as a picture of the whole; the Japanese words have not been read by a native reader ([Languages](#languages)).
+パイプパズルは目で見て、タッチやキーボードで遊びます。設置する盤とタグは、この3つすべてに対応しています。
 
-## Browser support
+The keyboard, screen reader, motion, zoom and contrast details, and where it falls short, are in [accessibility.md](docs/guides/accessibility.md).
 
-Any browser with ES2020 modules, custom elements, SVG and CSS `aspect-ratio`: Chrome and Edge 88, Safari 15, Firefox 89, all from 2021 on. The element draws in the page's own DOM, with no shadow DOM and no CSS the page cannot reach. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width; Firefox is not in that run. The package itself (everything but the drawing and the page) needs no DOM: it runs in Node 22 or later (CI tests 22 and 24). Deno and Bun are not tested. With reduced motion asked for, the water and the turns happen at once.
+キーボード、スクリーンリーダー、動き、拡大、コントラストと、足りないところは次のガイドにあります：[日本語版](docs/guides/ja/accessibility.md)。
 
-## Languages
+## Browser support / 対応ブラウザ
 
-English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`SUIDO_STRINGS`, read with `suidoSay`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/suido/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these.
+Suido needs a browser with ES2020 modules, custom elements and SVG, or Node 22 or later without the page. The browsers it is tested in are in [reference.md](docs/guides/reference.md#browser-support).
 
-## Roadmap
+Suido は、ES2020 モジュール、カスタム要素、SVG に対応したブラウザで動きます。ページを使わない部分は Node 22 以降で動きます。確認しているブラウザは次のガイドにあります：[日本語版](docs/guides/ja/reference.md#対応ブラウザ)。
+
+## Languages / 言語
+
+The board speaks English, Japanese and French. To fix a word, use the [translation issue template](https://github.com/johnmorrisdotca/suido/issues/new?template=fix-a-translation.md). How the language is chosen is in [reference.md](docs/guides/reference.md#languages).
+
+盤は英語、日本語、フランス語に対応しています。言葉を直すには[翻訳の issue テンプレート](https://github.com/johnmorrisdotca/suido/issues/new?template=fix-a-translation.md)を使ってください。言語の選び方は次のガイドにあります：[日本語版](docs/guides/ja/reference.md#言語)。
+
+## Roadmap / 今後の予定
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/suido/issues):
 
+まだないもので、どれも [issue](https://github.com/johnmorrisdotca/suido/issues) を歓迎します。
+
 - A command line: make a board, check an answer, solve a code, and print a board as text.
+  コマンドラインツール：盤を作り、解答を確かめ、コードを解き、盤をテキストで表示します。
 
 Left out on purpose: levels made from a seed when the page opens (a fixed level is what lets times be compared; the generator is for boards of your own), and any account, ranking or storage. A page keeps its own games: the events hand them over.
 
-## Making boards
+あえて入れていないものもあります。ページを開くたびにシードから作るレベル（固定のレベルだからタイムを比べられます。ジェネレーターは自分の盤のためのものです）と、アカウント、順位表、保存機能です。ゲームの保存はページ側で行います。イベントでデータを受け取れます。
 
-A new board is a random spanning forest of pipes grown from the pumps, scrambled, and
-kept only if the solver proves it has one answer; where it finds a second, the cells the
-two answers disagree on are where a pipe is moved (or a spare taken off) until it does.
-Seeded, so the same options and seed make the same board in every browser and every Node, and
-the boards of 1.0.0 are still the boards of every later version (`seeded.test.ts` holds them).
-Where `walls` or `locked` are asked for, they are what is built first: a wall across an edge that only the
-second answer uses, or a lock on a piece the two answers face differently, makes the board have one answer
-before any pipe is moved. An inlet-outlet board is a random spanning tree's path from the top left to the
-bottom right with decoys everywhere else, mended the same way.
-
-Making one board takes under a millisecond to a few milliseconds up to 12×12, and up to two seconds at the huge sizes, on a laptop; the tables, and how big pieces and blocks are placed, are in [docs/GENERATOR.md](docs/GENERATOR.md).
-
-## Architecture
+## Architecture / 構成
 
 Pure board rules, separate SVG and native mounting entries, lazy level data and difficulty references are explained in the [architecture guide](docs/guides/architecture.md). The [file-by-file tree](docs/ARCHITECTURE.md) is checked against the source.
 
-## The name
+画面に依存しない盤のルール、SVG とネイティブの設置を分けたエントリー、必要なときに読むレベルと難しさの基準データについては、[構成ガイド](docs/guides/ja/architecture.md)で説明しています。[ファイルごとの一覧](docs/ARCHITECTURE.md)は、ソースと照らし合わせて確認しています。
+
+## The name / 名前
 
 *Suido* (水道) is Japanese for "waterworks", the pipes and channels that carry water: 水 (*sui*)
 is water and 道 (*dō*) a way or a road, so it is, literally, a water way. It is said in three
 beats, *su-i-do*. In the puzzle water is led along a way of pipes from a pump to where it is
 wanted.
 
-## Where it comes from, and where it is used
+*水道*（Suido）は、水を運ぶパイプや水路を指す日本語です。「水」（すい）は水、「道」（どう）は道を意味し、文字どおり「水の道」です。発音は「すいどう」で、ローマ字では *su-i-do* の3拍です。このパズルでは、ポンプから水が必要な場所まで、パイプの道を通して水を導きます。
+
+## Where it comes from, and where it is used / 由来と使用先
 
 Suido was built for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began with. The pipe puzzle was made there, board by board, each proved to have one answer and each checked on a server in O(cells); once it stood alone it seemed worth sharing.
 
-### Used by
+Suido は [Itsutsu](https://itsutsu.com) のために作りました。ボードゲーム、パズル、カードゲーム、サイコロゲームを自分のペースで遊べるサイトです。*Itsutsu*（五つ）は日本語で5のことで、最初のゲームである五目並べにちなんでいます。パイプパズルはそこで1盤ずつ作り、どれも解答が1つだと証明し、サーバーで O(マス数) で確認していました。単独で使えるようになり、共有する価値があると考えました。
+
+### Used by / 使っているサイト
 
 - [Itsutsu](https://itsutsu.com), for its Suido puzzle, every level and the check.
+  [Itsutsu](https://itsutsu.com)：Suido パズルと、全レベル、解答の確認に使っています。
 
 Using Suido in something? Open an *Add my project* issue and we will add you.
 
-### The family
+Suido を何かに使っていますか？ *Add my project* の issue を開いていただければ、ここに追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Suido is one of forty-one packages, each made for the same site, each at
@@ -836,41 +631,38 @@ Suido is one of forty-one packages, each made for the same site, each at
 **This package is Suido.** The demos of all forty-one share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and package and size checks. Use an official Node.js build for consistent gzip sizes. CI also runs Playwright with axe scans and Linux Chromium screenshots.
 
-`pnpm check` で型や網羅率を確認し、Playwright でアクセシビリティと画面表示を検査します。
+`pnpm check` は Biome、厳しい TypeScript の確認、ビルド、網羅率の下限を持つ Vitest、パッケージとサイズの確認を実行します。gzip 後のサイズがそろうように、公式の Node.js を使ってください。CI では Playwright も実行し、axe のアクセシビリティ検査と Linux 版 Chromium のスクリーンショット比較をします。
 
-```sh
-pnpm install --frozen-lockfile
-pnpm check          # the local gate
-pnpm lint           # Biome
-pnpm test:coverage  # Vitest coverage
-pnpm test:package   # pack, install and import it as somebody who installed it would
-pnpm site           # build the demo into site/, as the Pages workflow publishes it
-node scripts/suido-levels.ts 7x7   # make a size's levels again (about 18 minutes for every size); --marks writes the marks
-SUIDO_TEST_PORT=8851 pnpm test:demo  # Playwright in Chromium and WebKit
-pnpm test:frameworks  # the README's React, Vue, Svelte, Angular and plain-page examples, built from the tarball and played (needs the network)
-pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
-pnpm test:readme    # every TypeScript and JavaScript example in this README, type-checked and run
-pnpm screenshots:readme   # retake the README's pictures into docs/images (builds the demo first)
-```
+The commands to build and test, and how the pictures are taken, are in [development.md](docs/guides/development.md).
 
-The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
+ビルドとテストのコマンド、画像の撮り方は次のガイドにあります：[日本語版](docs/guides/ja/development.md)。
 
-## Contributing
+## Contributing / 開発への参加
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)にあります。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the check or the solver run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)に従ってください。解答の確認やソルバーを長時間動かせる方法や、描画の外に出るマークアップは、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に従って報告してください。
+
+## Changes / 変更
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.8.0, adds French to the board's words; 1.7.0 made the wheel zoom a big board and added an embed panel and tested usage examples.
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-## Licence
+The latest release, 1.9.0, adds tags to every level, searched through the new `catalogue` entry, and puts this README in two languages; 1.8.0 added French to the board's words.
+
+最新のリリース 1.9.0 では、すべてのレベルにタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。1.8.0 では盤の言葉にフランス語が加わりました。
+
+## Licence / ライセンス
 
 MIT, © John Morris. The pieces are drawn in code and there is no sound. The levels are made by the package's own generator, and no data of anyone else's ships.
+
+MIT ライセンスです。© John Morris。駒はコードで描いていて、音はありません。レベルはパッケージ自体のジェネレーターで作ったもので、他人のデータは含みません。
