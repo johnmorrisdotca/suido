@@ -63,3 +63,32 @@ with `One` at the end of its name is the singular, said in English when the coun
 | `twistBigPiecesSays` | A big piece fills four squares and has up to eight openings. One tap turns the whole piece a quarter, where it stands. | Une grande pièce occupe quatre cases et a jusqu'à huit ouvertures. Touchez-la pour la faire tourner tout entière d'un quart de tour, sur place. |
 | `twistBlockTurns` | Block turns | Blocs tournants |
 | `twistBlockTurnsSays` | Where four pieces are ringed by a dashed line, a tap on the ring in the middle turns all four together: each moves round to the next place as it turns. They cannot be turned on their own. | Quand quatre pièces sont entourées d'un pointillé, touchez l'anneau du milieu pour les faire tourner ensemble : chacune passe à la place suivante en tournant. Elles ne peuvent pas tourner seules. |
+
+## Level tags
+
+Made from `src/tags.data.ts`: each tag's name and the other words that find it.
+
+| Tag | English | French | English search words | French search words |
+| --- | --- | --- | --- | --- |
+| `puzzle` | Puzzle | Casse-tête | puzzle game, logic puzzle, brain teaser | jeu de réflexion |
+| `one-player` | One player | Un joueur | single player, solo, 1 player | solo, un seul joueur |
+| `pipe-puzzle` | Pipe puzzle | Tuyaux à raccorder | pipes, pipe connecting, plumbing, water | tuyaux, plomberie, eau |
+| `square` | Square board | Grille carrée | square | carrée, carré |
+| `rectangle` | Rectangle board | Grille rectangulaire | rectangle, rectangular | rectangle, rectangulaire |
+| `elongated` | Long board | Grille allongée | elongated, long, narrow, tall | allongée, longue |
+| `small` | Small board | Petite grille | small, little, mini | petite |
+| `medium-size` | Medium board | Grille moyenne | medium size, mid-size | taille moyenne |
+| `large` | Large board | Grande grille | large, big | grande |
+| `huge` | Huge board | Très grande grille | huge, very large, giant | immense, géante |
+| `plain` | Basic rules | Règles de base | plain, classic, no twists | classique |
+| `drains` | Drains | Évacuations | drain, multiple drains | évacuation |
+| `multiple-pumps` | Several pumps | Plusieurs pompes | pumps, multiple pumps, two pumps | pompes |
+| `locked-pieces` | Locked pieces | Pièces fixes | locked, padlock, fixed pieces | verrouillées, cadenas |
+| `walls` | Walls | Murs | wall | mur |
+| `wraparound` | Edges join | Bords reliés | wrap, wrap around, wrapping, torus | bords qui se rejoignent |
+| `inlet-outlet` | Inlet to outlet | De l'entrée à la sortie | inlet, outlet, one path | entrée, sortie |
+| `big-pieces` | Big pieces | Grandes pièces | big piece, 2x2 pieces | grande pièce |
+| `block-turns` | Block turns | Blocs tournants | linked block, linked blocks, rotating blocks | bloc, blocs |
+| `easy` | Easy | Facile | beginner | débutant |
+| `medium` | Medium | Moyen | intermediate | intermédiaire, moyenne |
+| `hard` | Hard | Difficile | difficult, expert, challenging | ardu |

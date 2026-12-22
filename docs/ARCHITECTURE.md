@@ -29,6 +29,8 @@ src/
 ├── game.ts                a game in play: a tap, a hint, the code to keep
 ├── random.ts              the seeded random numbers every board is made from
 ├── version.ts             the package's version
+├── catalogue.ts           the "/catalogue" entry: every fixed level with its tags, found by text and counted
+├── tags.data.ts           the tags of the catalogue: their names and search words in English, Japanese and French
 ├── levels.ts              the "/levels" entry: each size loaded when asked for, and everything in levelsInfo.ts
 ├── levelsInfo.ts          the "/levels-info" entry: the counts, blocks, rows, marks and daily level, with no board in it
 ├── levelCounts.ts         the sizes, how many levels each has, and which are open

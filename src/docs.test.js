@@ -13,6 +13,7 @@ import { SUIDO_LEVEL_COUNTS, SUIDO_SIZES } from "./levelCounts.ts";
 import { SUIDO_PLAY_STYLE } from "./playStyle.ts";
 import { SUIDO_STRINGS } from "./strings.ts";
 import { SUIDO_STYLE } from "./style.ts";
+import { SUIDO_TAGS } from "./tags.data.ts";
 import { VERSION } from "./version.ts";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
@@ -260,6 +261,21 @@ describe("the README's promises", () => {
       ];
       for (const key of Object.keys(SUIDO_STRINGS.en).filter((name) => !/One$/.test(name)))
         lines.push(`| \`${key}\` | ${cell(SUIDO_STRINGS.en[key])} | ${cell(SUIDO_STRINGS[code][key] ?? "")} |`);
+      lines.push(
+        "",
+        "## Level tags",
+        "",
+        "Made from `src/tags.data.ts`: each tag's name and the other words that find it.",
+        "",
+        `| Tag | English | ${name} | English search words | ${name} search words |`,
+        "| --- | --- | --- | --- | --- |",
+      );
+      for (const [id, tag] of Object.entries(SUIDO_TAGS)) {
+        const label = code === "ja" ? `${tag.ja} (${tag.reading})` : tag.fr;
+        lines.push(
+          `| \`${id}\` | ${cell(tag.en)} | ${cell(label)} | ${cell(tag.search.en.join(", "))} | ${cell(tag.search[code].join(", "))} |`,
+        );
+      }
       const made = `${lines.join("\n")}\n`;
       if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
       expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);

@@ -30,6 +30,10 @@
       "en": "Register the board",
       "ja": "盤の登録"
     },
+    "./catalogue": {
+      "en": "Level catalogue and tags",
+      "ja": "レベルの一覧とタグ"
+    },
     "./levels": {
       "en": "Load fixed levels",
       "ja": "収録問題の読み込み"

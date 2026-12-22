@@ -63,3 +63,32 @@ with `One` at the end of its name is the singular, said in English when the coun
 | `twistBigPiecesSays` | A big piece fills four squares and has up to eight openings. One tap turns the whole piece a quarter, where it stands. | 大きな駒は4マスを使い、最大8か所に開口部があります。1回タップすると、その場で駒全体が4分の1回ります。 |
 | `twistBlockTurns` | Block turns | ブロック回転 |
 | `twistBlockTurnsSays` | Where four pieces are ringed by a dashed line, a tap on the ring in the middle turns all four together: each moves round to the next place as it turns. They cannot be turned on their own. | 点線で囲まれた4つの駒は、真ん中の輪をタップすると4つがいっしょに回り、それぞれが次の場所へ動きながら向きも変わります。1つだけ回すことはできません。 |
+
+## Level tags
+
+Made from `src/tags.data.ts`: each tag's name and the other words that find it.
+
+| Tag | English | Japanese | English search words | Japanese search words |
+| --- | --- | --- | --- | --- |
+| `puzzle` | Puzzle | パズル (ぱずる) | puzzle game, logic puzzle, brain teaser | パズルゲーム, ロジックパズル |
+| `one-player` | One player | 一人用 (ひとりよう) | single player, solo, 1 player | 一人で遊ぶ, ひとりであそぶ, 1人用 |
+| `pipe-puzzle` | Pipe puzzle | パイプつなぎ (ぱいぷつなぎ) | pipes, pipe connecting, plumbing, water | パイプパズル, 配管, はいかん, 水道, すいどう, 水, みず |
+| `square` | Square board | 正方形 (せいほうけい) | square | 正方形の盤, ましかく |
+| `rectangle` | Rectangle board | 長方形 (ちょうほうけい) | rectangle, rectangular | 長方形の盤, ながしかく |
+| `elongated` | Long board | 細長い盤 (ほそながいばん) | elongated, long, narrow, tall | 長い盤面, ながいばんめん, 細長い, 縦長 |
+| `small` | Small board | 小さい盤 (ちいさいばん) | small, little, mini | 小さい, ちいさい |
+| `medium-size` | Medium board | 中くらいの盤 (ちゅうくらいのばん) | medium size, mid-size | 中くらい, 中型 |
+| `large` | Large board | 大きい盤 (おおきいばん) | large, big | 大きい, おおきい |
+| `huge` | Huge board | 特大の盤 (とくだいのばん) | huge, very large, giant | 特大, 巨大, きょだい |
+| `plain` | Basic rules | 基本ルール (きほんるーる) | plain, classic, no twists | 基本, ふつうのルール |
+| `drains` | Drains | 排水口 (はいすいこう) | drain, multiple drains | はいすい, 排水 |
+| `multiple-pumps` | Several pumps | ポンプ複数 (ぽんぷふくすう) | pumps, multiple pumps, two pumps | ポンプ, 複数のポンプ |
+| `locked-pieces` | Locked pieces | 固定駒 (こていごま) | locked, padlock, fixed pieces | 固定, 鍵つき, かぎつき, ロック |
+| `walls` | Walls | 壁 (かべ) | wall | 壁あり, かべあり |
+| `wraparound` | Edges join | 端がつながる (はしがつながる) | wrap, wrap around, wrapping, torus | つながる端, ループする盤, ラップ |
+| `inlet-outlet` | Inlet to outlet | 入口から出口へ (いりぐちからでぐちへ) | inlet, outlet, one path | 一本道, いっぽんみち, 入口, 出口 |
+| `big-pieces` | Big pieces | 大きな駒 (おおきなこま) | big piece, 2x2 pieces | 大きい駒, 大駒 |
+| `block-turns` | Block turns | ブロック回転 (ぶろっくかいてん) | linked block, linked blocks, rotating blocks | まとめて回る, ブロック |
+| `easy` | Easy | やさしい (やさしい) | beginner | かんたん, 簡単, 初心者, 初級 |
+| `medium` | Medium | ふつう (ふつう) | intermediate | 普通, 中級 |
+| `hard` | Hard | むずかしい (むずかしい) | difficult, expert, challenging | 難しい, 上級 |
