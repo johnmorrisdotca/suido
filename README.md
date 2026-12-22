@@ -514,6 +514,11 @@ checkSuidoAnswer(board, gameCode(game));          // { ok: true } when it is sol
 
 A level is addressed by its size and its number (`"7x7"`, 12); a solve is kept by its board code, so it stays true if levels are ever added. A turn count to compare is `game.turns`, and `tapsToAnswer(newGame(board)!, levelSolution(row)!)` is the par.
 
+### Find by kind / 種類で探す
+
+`@johnmorrisdotca/suido/catalogue` searches levels by tag.
+`@johnmorrisdotca/suido/catalogue` はタグでレベルを探します。
+
 ### The level of the day
 
 ```ts

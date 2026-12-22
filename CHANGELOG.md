@@ -7,6 +7,10 @@ board and its answer, and a seed makes the board it always made.
 
 ## [Unreleased]
 
+### Added
+
+- A new entry, `@johnmorrisdotca/suido/catalogue`, lists the 3,520 fixed levels and the 64 big-pieces levels with tags by kind (board shape and size, twists and difficulty) in English, Japanese and French, and finds and counts them by text or tag, loading a size only when it is needed. 盤の形と大きさ、ルール、難しさのタグで、レベルを日本語、英語、フランス語で探せるようになりました。
+
 ## [1.8.0] - 2026-12-06
 
 ### Added
