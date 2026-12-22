@@ -1,6 +1,6 @@
 # The levels in detail
 
-How Suido's fixed levels are stored, read, proved and made, and the set of sixty-four with big pieces among the ordinary ones. Moved here from [the README's Levels section](../README.md#levels), which has the summary, to keep the README under the length npm shows.
+How Suido's fixed levels are stored, read, proved and made, and the set of sixty-four with big pieces among the ordinary ones. Moved here from [the README's Levels section](../README.md#levels--レベル), which has the summary, to keep the README under the length npm shows.
 
 ## The levels by size
 

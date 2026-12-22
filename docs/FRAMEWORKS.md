@@ -1,6 +1,6 @@
 # In Angular and Next.js
 
-How to use `<suido-board>` in Angular and in Next.js. The React, Vue and Svelte recipes are in [the README](../README.md#3-a-bundler-and-a-framework). Moved here to keep the README under the length npm shows.
+How to use `<suido-board>` in Angular and in Next.js. The React, Vue and Svelte recipes are in [the README](../README.md#3-a-bundler-and-a-framework--バンドラーとフレームワーク). Moved here to keep the README under the length npm shows.
 
 ```ts no-check
 // Angular: a standalone component with CUSTOM_ELEMENTS_SCHEMA

@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Suido's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Suido's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 The rules, the solver and the generator are plain functions over short codes, with no
 DOM. The drawing is a separate entry.

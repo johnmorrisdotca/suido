@@ -19,12 +19,15 @@ import { VERSION } from "./version.ts";
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
 
-/** A README section's text, from its heading to the next heading of the same level. */
-const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
-  if (from < 0) throw new Error(`no “## ${heading}” in the README`);
-  const next = readme.indexOf("\n## ", from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
+const referenceGuide = readFileSync("docs/guides/reference.md", "utf8");
+const levelsGuide = readFileSync("docs/guides/levels-and-play.md", "utf8");
+
+/** A section's text, from its heading (English, or English / Japanese) to the next heading of the same level. */
+const section = (heading, text = readme) => {
+  const from = text.search(new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`));
+  if (from < 0) throw new Error(`no “## ${heading}” section`);
+  const next = text.indexOf("\n## ", from + 5);
+  return text.slice(from, next < 0 ? undefined : next);
 };
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
@@ -49,15 +52,14 @@ describe("the documents", () => {
     expect(readFileSync("CHANGELOG.md", "utf8")).toContain(`## [${pkg.version}] - `);
   });
 
-  it("name in the README every entry package.json exports, and no other", () => {
+  it("name in the README or the reference guide every entry package.json exports, and no other", () => {
     const exported = Object.keys(pkg.exports)
       .filter((key) => key !== ".")
       .map((key) => `${pkg.name}/${key.slice(2)}`);
-    for (const entry of exported) expect(readme, entry).toContain(`\`${entry}\``);
-    expect(readme).toContain(`\`${pkg.name}\``);
-    const named = [...readme.matchAll(/`@johnmorrisdotca\/suido\/([\w-]+)`/g)].map(
-      (match) => `${pkg.name}/${match[1]}`,
-    );
+    const both = `${readme}\n${referenceGuide}`;
+    for (const entry of exported) expect(both, entry).toContain(`\`${entry}\``);
+    expect(both).toContain(`\`${pkg.name}\``);
+    const named = [...both.matchAll(/`@johnmorrisdotca\/suido\/([\w-]+)`/g)].map((match) => `${pkg.name}/${match[1]}`);
     for (const entry of new Set(named)) expect(exported, entry).toContain(entry);
   });
 
@@ -136,7 +138,7 @@ describe("the README's promises", () => {
 
   it("names every attribute of the element, and says how many levels there are in all", () => {
     for (const attribute of SuidoBoard.observedAttributes)
-      expect(readme, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
+      expect(`${readme}\n${levelsGuide}`, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
     const total = Object.values(SUIDO_LEVEL_COUNTS).reduce((sum, count) => sum + count, 0);
     expect(readme).toContain(`${total.toLocaleString("en-US")} fixed levels`);
     expect(pkg.description).toContain(`${total.toLocaleString("en-US")} fixed levels`);
@@ -206,7 +208,7 @@ describe("the README's promises", () => {
     const playLight = declarations(play.slice(0, play.indexOf("@media")));
     const playDark = declarations(play.slice(play.indexOf(':root[data-theme="dark"]')).split("}")[0]);
     const table = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", referenceGuide))
         .filter((row) => row[0].startsWith("`--"))
         .map((row) => [row[0].replace(/`/g, ""), row]),
     );
@@ -220,7 +222,7 @@ describe("the README's promises", () => {
   });
 
   it("states the limits as the code has them", () => {
-    const limits = section("Limits");
+    const limits = section("Limits", referenceGuide);
     expect(limits).toContain(`2 to ${MAX_SIDE} cells`);
     expect(SUIDO_BLOCK).toBe(16);
     expect(limits).toContain("blocks of sixteen");
@@ -238,8 +240,8 @@ describe("the README's promises", () => {
 
   it("describes the level of the day as the code has it: a stride that is named, and every level of a size once before any twice", () => {
     expect(SUIDO_DAILY_STRIDE).toBe(97);
-    expect(readme).toContain("every level of a size comes up once before any comes up again");
-    expect(readme).toContain("`dailySuidoLevel(size, date)`");
+    expect(levelsGuide).toContain("every level of a size comes up once before any comes up again");
+    expect(readFileSync("docs/guides/features.md", "utf8")).toContain("`dailySuidoLevel(size, date)`");
   });
 
   for (const [code, name] of [
