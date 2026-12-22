@@ -5,7 +5,7 @@ order: 9
 description: "Every entry point, every colour property with its light and dark values, and every limit."
 ---
 
-Suido is three things, each usable without the others: **the puzzle** (boards, rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text and the painter of the water), and **the page** (a mounted board or a tag). The table under [Playing it in a page](#entry-points) says which entry holds which. The examples play 7×7, level 12.
+Suido is three things, each usable without the others: **the puzzle** (boards, rules, solver, generator and levels, as plain functions over strings), **the drawing** (SVG text and the painter of the water), and **the page** (a mounted board or a tag). The table under [Entry points](#entry-points) says which entry holds which. The examples play 7×7, level 12.
 
 ## The calls to learn first
 

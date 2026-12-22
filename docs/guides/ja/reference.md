@@ -5,7 +5,7 @@ order: 9
 description: "エントリーポイント、色のプロパティとライト、ダークの値、そして制限の一覧です。"
 ---
 
-Suido は3つの部分からできていて、それぞれ単独で使えます。**パズル**（盤、ルール、ソルバー、ジェネレーター、レベル。文字列を扱うただの関数）、**描画**（SVG の文字列と水を塗る機能）、**ページ**（設置する盤やタグ）です。どのエントリーに何があるかは、[ページで遊ぶ](#エントリーポイント)の下の表にあります。例では7×7のレベル12を遊びます。
+Suido は3つの部分からできていて、それぞれ単独で使えます。**パズル**（盤、ルール、ソルバー、ジェネレーター、レベル。文字列を扱うただの関数）、**描画**（SVG の文字列と水を塗る機能）、**ページ**（設置する盤やタグ）です。どのエントリーに何があるかは、[エントリーポイント](#エントリーポイント)の表にあります。例では7×7のレベル12を遊びます。
 
 ## 最初に覚える呼び出し
 
@@ -18,7 +18,7 @@ Suido は3つの部分からできていて、それぞれ単独で使えます�
 | `loadSuidoLevels(size)`, `levelAnswer(row)`, `dailySuidoLevel(size, date)` | 番号付きの固定レベル（大きさごとに読み込み）と、今日のレベル |
 | `hintFor(game, answer)`, `tapsToAnswer(game, answer)` | 次に回す駒と、基準回数 |
 | `drawSuido(layout, options)`, `paintSuido(svg, layout, masks, quarters)` | 盤を SVG の文字列にし、その上に水を書き込む |
-| `mountSuido(host, options)` and `<suido-board>` | 要素の中で遊ぶ盤、またはタグ1つで遊ぶ盤 |
+| `mountSuido(host, options)` と `<suido-board>` | 要素の中で遊ぶ盤、またはタグ1つで遊ぶ盤 |
 
 ## エントリーポイント
 
@@ -90,14 +90,14 @@ suido-board, .suido, .suido-play { --sd-water: #0f7fd0; --sd-leak: #c2331a; --sd
 | レベルの大きさ | `SUIDO_SIZES` の16種類：5×5から14×14、5×7、6×10、8×14、大きい20×20、28×28、20×50 | `SUIDO_SIZES`, `SUIDO_LEVEL_COUNTS` |
 | レベル数 | 大きさごとに持ち、16問ずつのまとまり。1種類につき256、大きい盤は64 | `SUIDO_LEVEL_COUNTS`, `SUIDO_BLOCK` |
 | 盤の1辺 | 2から64マス。端がつながる盤と入口から出口への盤は3以上 | `MAX_SIDE` |
-| 大きな駒とブロック | 4マスの正方形。端をまたいだり、重なったり、ポンプを含んだりはできません。ネットワークの盤だけが持てます | `bigs` and `blocks` options |
+| 大きな駒とブロック | 4マスの正方形。端をまたいだり、重なったり、ポンプを含んだりはできません。ネットワークの盤だけが持てます | `bigs` と `blocks` オプション |
 | 拡大 | 盤全体の6倍まで。駒の幅が22ピクセル未満の場合に使えます | `SUIDO_MOST_ZOOM`, `needsZoom` |
-| ポンプ | 1つ以上で、6マスにつき1つまで。入口から出口への盤はちょうど1つ | the `sources` option |
+| ポンプ | 1つ以上で、6マスにつき1つまで。入口から出口への盤はちょうど1つ | `sources` オプション |
 | 難しさ | 同じ大きさ、種類、端のつながりの盤の中で1から100 | `difficultyOf` |
-| 難しさを指定した生成 | 4以内の盤ができるまで最大60盤 | the `attempts` and `tolerance` options |
+| 難しさを指定した生成 | 4以内の盤ができるまで最大60盤 | `attempts` と `tolerance` オプション |
 | シード | 任意の整数。符号なし32ビットとして読みます | `seededRandom` |
-| 数える解答の数 | 2つまで。「たくさん」を調べるコストは「2つ」と同じです | the `limit` argument of `solve` and `countSolutions` |
-| ソルバーの作業量 | 200,000局面。それを超えると判断できないと返します | the `budget` argument of `solve` and `countSolutions` |
+| 数える解答の数 | 2つまで。「たくさん」を調べるコストは「2つ」と同じです | `solve` と `countSolutions` の `limit` 引数 |
+| ソルバーの作業量 | 200,000局面。それを超えると判断できないと返します | `solve` と `countSolutions` の `budget` 引数 |
 | 日付 | `YYYY-MM-DD`、UTC で数えます | `isSuidoDay` |
 
 ジェネレーターは呼んだときだけ動きます。解答の確認は探索をせず、かかる時間は盤の大きさに比例します。
