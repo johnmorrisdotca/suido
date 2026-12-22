@@ -1,6 +1,6 @@
 # Every export of Suido
 
-The table of every export, from [the README's API section](../README.md#api), moved here to keep the README under the length npm shows. Every export of every entry point is also in the [API reference](https://johnmorrisdotca.github.io/suido/api.html), made from the source.
+The table of every export, from [the README's API section](../README.md#api--api-リファレンス), moved here to keep the README under the length npm shows. Every export of every entry point is also in the [API reference](https://johnmorrisdotca.github.io/suido/api.html), made from the source.
 
 | Export | What it does |
 | --- | --- |
