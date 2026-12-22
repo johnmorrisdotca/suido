@@ -80,10 +80,10 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `medium-size` | Medium board | Grille moyenne | medium size, mid-size | taille moyenne |
 | `large` | Large board | Grande grille | large, big | grande |
 | `huge` | Huge board | Très grande grille | huge, very large, giant | immense, géante |
-| `plain` | Basic rules | Règles de base | plain, classic, no twists | classique |
-| `drains` | Drains | Évacuations | drain, multiple drains | évacuation |
+| `plain` | Basic rules | Règles de base | plain, classic, no twists | classique, simple |
+| `drains` | Drains | Drains | drain, multiple drains | évacuation, évacuations |
 | `multiple-pumps` | Several pumps | Plusieurs pompes | pumps, multiple pumps, two pumps | pompes |
-| `locked-pieces` | Locked pieces | Pièces fixes | locked, padlock, fixed pieces | verrouillées, cadenas |
+| `locked-pieces` | Locked pieces | Pièces verrouillées | locked, padlock, fixed pieces | pièces fixes, cadenas |
 | `walls` | Walls | Murs | wall | mur |
 | `wraparound` | Edges join | Bords reliés | wrap, wrap around, wrapping, torus | bords qui se rejoignent |
 | `inlet-outlet` | Inlet to outlet | De l'entrée à la sortie | inlet, outlet, one path | entrée, sortie |

@@ -85,9 +85,9 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `multiple-pumps` | Several pumps | ポンプ複数 (ぽんぷふくすう) | pumps, multiple pumps, two pumps | ポンプ, 複数のポンプ |
 | `locked-pieces` | Locked pieces | 固定駒 (こていごま) | locked, padlock, fixed pieces | 固定, 鍵つき, かぎつき, ロック |
 | `walls` | Walls | 壁 (かべ) | wall | 壁あり, かべあり |
-| `wraparound` | Edges join | 端がつながる (はしがつながる) | wrap, wrap around, wrapping, torus | つながる端, ループする盤, ラップ |
+| `wraparound` | Edges join | 端がつながる (はしがつながる) | wrap, wrap around, wrapping, torus | つながる端, ループする盤, ループ |
 | `inlet-outlet` | Inlet to outlet | 入口から出口へ (いりぐちからでぐちへ) | inlet, outlet, one path | 一本道, いっぽんみち, 入口, 出口 |
-| `big-pieces` | Big pieces | 大きな駒 (おおきなこま) | big piece, 2x2 pieces | 大きい駒, 大駒 |
+| `big-pieces` | Big pieces | 大きな駒 (おおきなこま) | big piece, 2x2 pieces | 大きい駒, 大きいピース |
 | `block-turns` | Block turns | ブロック回転 (ぶろっくかいてん) | linked block, linked blocks, rotating blocks | まとめて回る, ブロック |
 | `easy` | Easy | やさしい (やさしい) | beginner | かんたん, 簡単, 初心者, 初級 |
 | `medium` | Medium | ふつう (ふつう) | intermediate | 普通, 中級 |

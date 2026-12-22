@@ -138,14 +138,14 @@ export const SUIDO_TAGS: Readonly<Record<SuidoTagId, SuidoTagDefinition>> = {
     ja: "基本ルール",
     reading: "きほんるーる",
     fr: "Règles de base",
-    search: { en: ["plain", "classic", "no twists"], ja: ["基本", "ふつうのルール"], fr: ["classique"] },
+    search: { en: ["plain", "classic", "no twists"], ja: ["基本", "ふつうのルール"], fr: ["classique", "simple"] },
   },
   drains: {
     en: "Drains",
     ja: "排水口",
     reading: "はいすいこう",
-    fr: "Évacuations",
-    search: { en: ["drain", "multiple drains"], ja: ["はいすい", "排水"], fr: ["évacuation"] },
+    fr: "Drains",
+    search: { en: ["drain", "multiple drains"], ja: ["はいすい", "排水"], fr: ["évacuation", "évacuations"] },
   },
   "multiple-pumps": {
     en: "Several pumps",
@@ -158,8 +158,8 @@ export const SUIDO_TAGS: Readonly<Record<SuidoTagId, SuidoTagDefinition>> = {
     en: "Locked pieces",
     ja: "固定駒",
     reading: "こていごま",
-    fr: "Pièces fixes",
-    search: { en: ["locked", "padlock", "fixed pieces"], ja: ["固定", "鍵つき", "かぎつき", "ロック"], fr: ["verrouillées", "cadenas"] },
+    fr: "Pièces verrouillées",
+    search: { en: ["locked", "padlock", "fixed pieces"], ja: ["固定", "鍵つき", "かぎつき", "ロック"], fr: ["pièces fixes", "cadenas"] },
   },
   walls: {
     en: "Walls",
@@ -173,7 +173,7 @@ export const SUIDO_TAGS: Readonly<Record<SuidoTagId, SuidoTagDefinition>> = {
     ja: "端がつながる",
     reading: "はしがつながる",
     fr: "Bords reliés",
-    search: { en: ["wrap", "wrap around", "wrapping", "torus"], ja: ["つながる端", "ループする盤", "ラップ"], fr: ["bords qui se rejoignent"] },
+    search: { en: ["wrap", "wrap around", "wrapping", "torus"], ja: ["つながる端", "ループする盤", "ループ"], fr: ["bords qui se rejoignent"] },
   },
   "inlet-outlet": {
     en: "Inlet to outlet",
@@ -187,7 +187,7 @@ export const SUIDO_TAGS: Readonly<Record<SuidoTagId, SuidoTagDefinition>> = {
     ja: "大きな駒",
     reading: "おおきなこま",
     fr: "Grandes pièces",
-    search: { en: ["big piece", "2x2 pieces"], ja: ["大きい駒", "大駒"], fr: ["grande pièce"] },
+    search: { en: ["big piece", "2x2 pieces"], ja: ["大きい駒", "大きいピース"], fr: ["grande pièce"] },
   },
   "block-turns": {
     en: "Block turns",
