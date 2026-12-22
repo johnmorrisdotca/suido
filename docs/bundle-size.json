@@ -22,8 +22,8 @@
       "gzip": 452816
     },
     "./catalogue": {
-      "minified": 1003129,
-      "gzip": 448780
+      "minified": 1003181,
+      "gzip": 448794
     },
     "./levels": {
       "minified": 1030535,

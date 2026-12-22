@@ -7,9 +7,15 @@ board and its answer, and a seed makes the board it always made.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-22
+
 ### Added
 
 - A new entry, `@johnmorrisdotca/suido/catalogue`, lists the 3,520 fixed levels and the 64 big-pieces levels with tags by kind (board shape and size, twists and difficulty) in English, Japanese and French, and finds and counts them by text or tag, loading a size only when it is needed. 盤の形と大きさ、ルール、難しさのタグで、レベルを日本語、英語、フランス語で探せるようになりました。
+
+### Changed
+
+- The README is in English and Japanese, and its detail has moved into new guides, each in both languages. README を英語と日本語にし、詳しい説明を両方の言葉のガイドに移しました。
 
 ## [1.8.0] - 2026-12-06
 
@@ -289,7 +295,8 @@ drawing, and a demo to play.
 - A demo in English and Japanese, with the family's cloth patches, a hint, a
   timer, and keyboard play.
 
-[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/johnmorrisdotca/suido/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/johnmorrisdotca/suido/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/johnmorrisdotca/suido/compare/v1.6.1...v1.7.0
 [1.6.0]: https://github.com/johnmorrisdotca/suido/compare/v1.5.0...v1.6.0

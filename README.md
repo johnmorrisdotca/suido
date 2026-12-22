@@ -657,9 +657,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 1.8.0, adds French to the board's words; 1.7.0 made the wheel zoom a big board and added an embed panel and tested usage examples.
+The latest release, 1.9.0, adds tags to every level, searched through the new `catalogue` entry, and puts this README in two languages; 1.8.0 added French to the board's words.
 
-最新のリリース 1.8.0 では盤の言葉にフランス語が加わりました。1.7.0 ではホイールで大きい盤を拡大できるようにし、埋め込みパネルとテスト済みの使用例を追加しました。
+最新のリリース 1.9.0 では、すべてのレベルにタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。1.8.0 では盤の言葉にフランス語が加わりました。
 
 ## Licence / ライセンス
 
