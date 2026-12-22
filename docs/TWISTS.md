@@ -41,7 +41,7 @@ reads them from a board and the tests hold every level's declared list to it.
 | `walls` | Water cannot cross some edges; a pipe open towards a wall runs out. | Net's barriers; NetWalk's bounded edges, moved inside the board. | `walls: 6` |
 | `wrap` | The edges join, left to right and top to bottom. | Net's wrapping; NetWalk's torus. | `wrap: true` |
 | `inlet-outlet` | Water enters at the top left and must leave at the bottom right in one path with no branches; the other pieces are decoys and stay dry. | The source-to-drain game of the placing family, played by turning. | `kind: "inlet-outlet"` |
-| `big-pieces` | Some pieces are big: four cells that are one piece, with up to eight openings, turned a quarter in place by one tap. | Suido's own (1.4.0): "can there not be large pipe pieces?" | `bigs: 4` |
+| `big-pieces` | Some pieces are big: four cells that are one piece, with up to eight openings, turned a quarter in place by one tap. | Introduced in Suido 1.4.0 | `bigs: 4` |
 | `block-turns` | A tap on a square of four pieces turns the four together a quarter: each moves round to the next place and turns with it, and none can be turned alone. | Suido's own (1.4.0) | `blocks: 3` |
 
 **Big pieces and block turns are the same move.** A square of four cells is turned as one: the piece in each cell moves to the next
