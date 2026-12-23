@@ -32,7 +32,7 @@ const NOTICE = "https://github.com/johnmorrisdotca/suido/blob/main/LICENSE";
 const NAMES = { en: "Suido 水道", ja: "水道 Suido" };
 const INDEX_TEXTS = {
   en: { name: NAMES.en, what: "pipe-connecting puzzle", description: `Play Suido, the pipe puzzle: ${total} levels from 5×5 to 28×28 and long pipe boards, easy to hard, with walls, locked pieces, wrap-around edges, several pumps, drains and inlet-to-outlet paths. Every level has exactly one answer. Free and open source, in English and Japanese.` },
-  ja: { name: NAMES.ja, what: "パイプをつなぐパズル", description: `パイプを回して水を届けるパズルです。5×5から28×28までと、細長い盤を合わせて${total}問あり、やさしいものから難しいものまであります。壁、固定された駒、端と端がつながる盤、複数のポンプ、排水口、入口から出口への道もあります。どの問題も答えは一つです。英語と日本語で使える、無料のオープンソースです。` },
+  ja: { name: NAMES.ja, what: "パイプをつなぐパズル", description: `パイプを回して水を届けるパズルです。5×5から28×28までの盤と細長い盤を合わせて${total}レベルあり、やさしいものから難しいものまでそろっています。壁、固定駒、端がつながる盤、複数のポンプ、排水口、入口から出口への道もあります。どのレベルも答えは一つです。英語と日本語で使える、無料のオープンソースです。` },
 };
 const BUILDER_TEXTS = {
   en: { name: NAMES.en, what: "build a pipe-puzzle embed", description: "Choose a fixed or daily pipe puzzle, preview it and copy the embed code." },
@@ -41,7 +41,7 @@ const BUILDER_TEXTS = {
 const credits = pageCreditsHtml(
   {
     en: "The pieces and levels are this package's own work, under the MIT licence. No one else's data is used.",
-    ja: "駒と問題はこのパッケージで作ったものです（MITライセンス）。ほかの人のデータは使っていません。",
+    ja: "駒とレベルはこのパッケージで作ったものです（MITライセンス）。外部のデータは使っていません。",
   },
   { href: NOTICE },
 );

@@ -42,7 +42,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch: "Turn the pieces of pipe until the water from the pump reaches every drain.",
+    pitch: "A pipe puzzle: turn the pieces until the water gets where it has to go.",
     name: "Suido (水道) is Japanese for a waterworks: the pipes that carry water.",
     nameLink: "About the name",
     mode: "Play",
@@ -131,7 +131,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
-    pitch: "パイプの駒を回して、ポンプからの水をすべての排水口に届けましょう。",
+    pitch: "パイプを回して、水を届けるパズルです。",
     name: "「水道」は、水を通す道、つまり水道管のことです。",
     nameLink: "名前について（英語）",
     mode: "遊び方",
