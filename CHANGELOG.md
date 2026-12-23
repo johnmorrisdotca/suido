@@ -7,6 +7,10 @@ board and its answer, and a seed makes the board it always made.
 
 ## [Unreleased]
 
+### Changed
+
+- The demo and the builder say at the top what the page is, with a way home, and credit the work above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには小さな出典の行を表示します。
+
 ## [1.9.0] - 2026-12-22
 
 ### Added
