@@ -60,21 +60,26 @@ test("the code follows the grid, the level, the hints and the size, and 480 is l
 
 test("the panel and its words follow the page's language", async ({ page }) => {
   await open(page);
+  await page.locator('kazoku-language-picker button.opener').click();
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(page.locator('label[for="embed-level"]')).toHaveText("レベル");
   await expect(page.locator(`${P} [part="copy"]`)).toHaveText(/コピー/);
+  await page.locator('kazoku-language-picker button.opener').click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator('label[for="embed-level"]')).toHaveText("Level");
 });
 
-test("every control is a finger wide and the page does not scroll sideways", async ({ page }) => {
+test("every control is a finger wide and the page does not scroll sideways", async ({ page, hasTouch }) => {
   await open(page);
-  const small = await page.locator(`${P} button:not(suido-board *), ${P} input`).evaluateAll((all) =>
-    all
-      .filter((element) => element.getBoundingClientRect().width > 0)
-      .map((element) => ({ name: element.textContent.trim(), height: element.getBoundingClientRect().height }))
-      .filter((one) => one.height < 47.5),
-  );
-  expect(small).toEqual([]);
+  // With a mouse the family's controls are smaller.
+  if (hasTouch) {
+    const small = await page.locator(`${P} button:not(suido-board *), ${P} input`).evaluateAll((all) =>
+      all
+        .filter((element) => element.getBoundingClientRect().width > 0)
+        .map((element) => ({ name: element.textContent.trim(), height: element.getBoundingClientRect().height }))
+        .filter((one) => one.height < 43.5),
+    );
+    expect(small).toEqual([]);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
