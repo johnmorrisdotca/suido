@@ -81,7 +81,6 @@ describe("the documents", () => {
     expect(FAMILY.map((one) => one.id)).toContain("suido");
   });
 
-
   it("say nothing of any other name for the game that is trademarked or belongs to somebody else's product", () => {
     const text = [readme, readFileSync("demo/demo.js", "utf8"), readFileSync("CHANGELOG.md", "utf8")].join("\n");
     expect(text).not.toMatch(/pipe\s*mania|pipe\s*dream|plumber/i);

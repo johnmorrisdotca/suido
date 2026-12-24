@@ -117,7 +117,7 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 // The docs build copies this sheet too. Keep muted text readable against the family's light page.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n${"\n:root { --muted: #62665f; }\n"}`);
+writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n:root { --muted: #62665f; }\n`);
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
