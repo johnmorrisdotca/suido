@@ -23,7 +23,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "水道のパズル、またはUTCの日替わり問題を選び、表示を確認して、ページに埋め込むコードをコピーできます。",
     name: "「水道」は英語のwater supplyに当たる日本語です。",
     nameLink: "名前について",

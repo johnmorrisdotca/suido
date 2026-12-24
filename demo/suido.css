@@ -28,7 +28,7 @@
   line-height: 1.5rem;
 }
 .of {
-  color: var(--muted);
+  color: inherit;
   font-weight: 500;
 }
 .open {
@@ -311,11 +311,11 @@ input[type="range"] {
   max-width: 100%;
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
+@media (max-width: 999px) {
+  header .intro {
+    flex-basis: 100%;
+  }
 }
 
 .embed-options {
@@ -325,21 +325,8 @@ header nav a[data-say="pageDocs"] {
   gap: 10px;
 }
 .embed-level {
-  font: inherit;
-  min-height: 48px;
   width: 6em;
-  padding: 0 12px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-}
-.embed-options .fam-button {
-  min-height: 48px;
 }
 .embed-picker {
   margin: 0 0 12px;
-}
-.embed-picker button {
-  min-height: 48px;
 }

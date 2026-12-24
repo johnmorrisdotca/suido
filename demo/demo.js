@@ -130,10 +130,10 @@ const WORDS = {
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "パイプを回して、水を届けるパズルです。",
     name: "「水道」は、水を通す道、つまり水道管のことです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     mode: "遊び方",
     modeLevels: "レベル",
     modeMake: "盤面を作る",

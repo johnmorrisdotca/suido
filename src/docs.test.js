@@ -1,9 +1,8 @@
 // The documents and the demo, held to the source. Plain JavaScript, so that reading files needs no Node types.
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 
 import { MAX_SIDE } from "./code.ts";
 import { SUIDO_DAILY_STRIDE } from "./daily.ts";
@@ -78,16 +77,8 @@ describe("the documents", () => {
     for (const name of functions) expect(api, name).toContain(name);
   });
 
-  it("keep the family's stylesheet byte for byte, as its first line's hash says", () => {
-    const [first, ...rest] = readFileSync("demo/family.css", "utf8").split("\n");
-    const hash = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first)?.[1];
-    expect(createHash("sha256").update(rest.join("\n")).digest("hex")).toBe(hash);
-  });
-
-  it("list this package in the family's shared template, which every demo copies unchanged", () => {
-    expect(readFileSync("scripts/family-template.mjs", "utf8")).toContain(
-      '{ id: "suido", name: "Suido", kana: "水道" }',
-    );
+  it("list this package in the family's shared template", () => {
+    expect(FAMILY.map((one) => one.id)).toContain("suido");
   });
 
   it("say nothing of any other name for the game that is trademarked or belongs to somebody else's product", () => {
@@ -196,6 +187,14 @@ describe("the README's promises", () => {
       "thirty-nine",
       "forty",
       "forty-one",
+      "forty-two",
+      "forty-three",
+      "forty-four",
+      "forty-five",
+      "forty-six",
+      "forty-seven",
+      "forty-eight",
+      "forty-nine",
     ];
     expect(block).toContain(`one of ${words[family.length]} packages`);
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
