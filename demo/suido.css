@@ -28,7 +28,7 @@
   line-height: 1.5rem;
 }
 .of {
-  color: var(--muted);
+  color: inherit;
   font-weight: 500;
 }
 .open {
