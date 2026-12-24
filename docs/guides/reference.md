@@ -79,7 +79,7 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 suido-board, .suido, .suido-play { --sd-water: #0f7fd0; --sd-leak: #c2331a; --sdp-accent: #8a1c1c; }
 ```
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](../../demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The drawing's parts carry classes and data attributes (`sd-cell`, `sd-pipe`, `sd-wall`, `sd-lock`, `sd-plate`, `sd-pivot`, `data-wet`, `data-role`, `data-locked`, `data-block`) for anything a property cannot reach.
+The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, `family.css` from [`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui), the same one in every sibling's demo. The drawing's parts carry classes and data attributes (`sd-cell`, `sd-pipe`, `sd-wall`, `sd-lock`, `sd-plate`, `sd-pivot`, `data-wet`, `data-role`, `data-locked`, `data-block`) for anything a property cannot reach.
 
 ## Limits
 

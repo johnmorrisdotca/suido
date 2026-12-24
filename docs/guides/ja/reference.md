@@ -79,7 +79,7 @@ Suido は3つの部分からできていて、それぞれ単独で使えます�
 suido-board, .suido, .suido-play { --sd-water: #0f7fd0; --sd-leak: #c2331a; --sdp-accent: #8a1c1c; }
 ```
 
-デモのページが実際の例です。緑のフェルトと布の模様はファミリー共通のスタイルシート [`demo/family.css`](../../../demo/family.css) で、兄弟パッケージのどのデモでもまったく同じファイルであり、テストがそのハッシュを確かめています。プロパティで変えられないところは、描画の部品のクラスとデータ属性（`sd-cell`、`sd-pipe`、`sd-wall`、`sd-lock`、`sd-plate`、`sd-pivot`、`data-wet`、`data-role`、`data-locked`、`data-block`）で指定できます。
+デモのページが実際の例です。緑のフェルトと布の模様はファミリー共通のスタイルシート（[`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui) の `family.css`）で、どのきょうだいのデモでも同じものです。プロパティで変えられないところは、描画の部品のクラスとデータ属性（`sd-cell`、`sd-pipe`、`sd-wall`、`sd-lock`、`sd-plate`、`sd-pivot`、`data-wet`、`data-role`、`data-locked`、`data-block`）で指定できます。
 
 ## 制限
 
