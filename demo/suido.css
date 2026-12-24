@@ -1,7 +1,7 @@
 /* Suido's own look, after family.css: the controls, the board on its table, the twists and marks under the level, and the block of levels. */
 :root {
-  --intro-room: 12rem;
-  --intro-room-wide: 5.5rem;
+  --intro-room: 7rem;
+  --intro-room-wide: 5.25rem;
 }
 .controls {
   display: grid;
