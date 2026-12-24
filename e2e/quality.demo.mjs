@@ -41,6 +41,7 @@ test.describe("accessibility", () => {
       await serve(page);
       await page.goto(path);
       await expect(page.locator(ready)).toBeVisible();
+      await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
