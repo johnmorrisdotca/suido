@@ -196,6 +196,7 @@ test("the twists and the levels read in Japanese", async ({ page }) => {
   await expect(page.locator(at("role"))).toContainText("このレベルで学ぶこと");
   await expect(page.locator(at("open"))).toContainText("16レベルのまとまり");
   await expect(page.locator(at("meter"))).toContainText("レベル 63");
+  await page.locator('kazoku-language-picker button.opener').click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator(`${sdp("chips")} li`).first()).toHaveText("Locked pieces");
 });

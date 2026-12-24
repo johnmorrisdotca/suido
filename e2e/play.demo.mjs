@@ -260,6 +260,7 @@ test("it reads in Japanese, and says the Japanese has not been reviewed", async 
   await open(page, "?mode=make&size=6x6&seed=7&lang=ja");
   await expect(page.locator(sdp("status"))).toContainText("個のパイプに水が届いています");
   await expect(page.locator("#unreviewed")).toBeVisible();
+  await page.locator('kazoku-language-picker button.opener').click();
   await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(page.locator(sdp("status"))).toContainText("The water reaches");
   await expect(page.locator("#unreviewed")).toBeHidden();
