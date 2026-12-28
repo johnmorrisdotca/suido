@@ -33,6 +33,8 @@ test.describe("visual regression", () => {
 test.describe("accessibility", () => {
   for (const [name, path, ready] of [
     ...views,
+    ["pieces", "/?lang=en#pieces", "#pieces-small"],
+    ["use", "/?lang=en#embed", "#embed-panel"],
     ["documentation", "/docs/index.html", "main h1"],
     ["API reference", "/api.html", "main h1"],
   ]) {

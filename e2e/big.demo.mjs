@@ -157,7 +157,7 @@ test("a level of the set that teaches a twist says so: blocks that turn at the 1
 test("the guide draws every piece the package has, each with its name and what it does, and the big ones by family", async ({
   page,
 }) => {
-  const errors = await open(page, "?mode=levels&size=5x5&level=1");
+  const errors = await open(page, "?mode=levels&size=5x5&level=1#pieces");
   await expect(page.locator(`${at("pieces-small")} figure`)).toHaveCount(
     SUIDO_PIECE_GUIDE.filter((piece) => piece.group !== "big").length,
   );
@@ -183,7 +183,7 @@ test("the guide draws every piece the package has, each with its name and what i
 });
 
 test("the guide is in Japanese when the page is, and a Japanese name is never the English one", async ({ page }) => {
-  await open(page, "?mode=levels&size=5x5&level=1&lang=ja");
+  await open(page, "?mode=levels&size=5x5&level=1&lang=ja#pieces");
   await expect(page.locator('[data-piece="pump"] strong')).toHaveText("ポンプ");
   await expect(page.locator('[data-piece="big-two-straights"] strong')).toContainText("大きな駒");
   const names = await page.locator(`${at("pieces-small")} strong, ${at("pieces-big")} strong`).allTextContents();

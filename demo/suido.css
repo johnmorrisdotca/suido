@@ -1,7 +1,7 @@
 /* Suido's own look, after family.css: the controls, the board on its table, the twists and marks under the level, and the block of levels. */
+/* These words are short, so a phone keeps less room for them than the family does. */
 :root {
-  --intro-room: 7rem;
-  --intro-room-wide: 5.25rem;
+  --intro-room: 15rem;
 }
 .controls {
   display: grid;
@@ -311,13 +311,14 @@ input[type="range"] {
   max-width: 100%;
 }
 
-/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
-@media (max-width: 999px) {
-  header .intro {
-    flex-basis: 100%;
-  }
+.embed-own {
+  display: grid;
+  gap: 12px;
 }
-
+.embed-own > * {
+  min-width: 0;
+  margin-block: 0;
+}
 .embed-options {
   display: flex;
   flex-wrap: wrap;

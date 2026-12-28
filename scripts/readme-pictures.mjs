@@ -52,10 +52,10 @@ const sheet = (subject, testid) => ({
   subject,
   views: ["desk"],
   scale: 1,
-  url: url("5x5", 1),
+  url: `${url("5x5", 1)}#pieces`,
   ready: `[data-testid="${testid}"] figure svg`,
   target: `[data-testid="${testid}"]`,
-  prepare: (page) => page.evaluate(() => document.querySelector("#pieces").classList.add("compact")),
+  prepare: (page) => page.evaluate(() => document.querySelector(".pieces").classList.add("compact")),
 });
 
 await takePictures({

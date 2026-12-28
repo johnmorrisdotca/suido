@@ -26,7 +26,7 @@ const pkg = JSON.parse(read("package.json"));
 // The recorded hashes: the generator and its browser test are one text in every package. A change to either is made in
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
-  "e2e/docs-site.demo.mjs": "61f2e435e8b8f3a99133bd710c375388597b64631a6cebe7c016bd1d3c9387ba",
+  "e2e/docs-site.demo.mjs": "080a8db25a3d3f42e787fcf42c3123230237f30a2a324dd677612f4c8c5fbb21",
 };
 
 describe("the documentation site's shared files", () => {

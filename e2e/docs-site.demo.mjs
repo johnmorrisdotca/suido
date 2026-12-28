@@ -84,6 +84,8 @@ async function serve(page) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  // The footer's pictures are on the web, and a run opens hundreds of pages: the host refuses that many requests at once.
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) => route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }));
   await page.route(`${origin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
@@ -161,19 +163,25 @@ test.describe("the documentation site", () => {
     await expect(page).toHaveURL(`${origin}/${path}`);
   });
 
-  test("the language list opens under its button, or as a sheet from the bottom on a phone", async ({ page }) => {
+  test("the language list opens under its button, inside the window, and Escape closes it", async ({ page }) => {
     await serve(page);
     await page.goto(`${origin}/docs/index.html`);
     const opener = page.locator("header .lang-opener");
     test.skip((await opener.count()) === 0, "the header has no language button");
-    await opener.click();
     const list = page.locator("#docs-lang");
+    const first = await opener.evaluate((button) => {
+      button.click();
+      return document.getElementById("docs-lang").getBoundingClientRect().left;
+    });
     await expect(list).toBeVisible();
+    await page.waitForTimeout(100);
     const [from, to] = [await opener.boundingBox(), await list.boundingBox()];
-    const { width, height } = page.viewportSize();
-    if (width <= 700) expect([Math.round(to.x), Math.round(to.width), Math.round(to.y + to.height)]).toEqual([0, width, height]);
-    else expect([Math.round(to.y - from.y - from.height), Math.round(to.x)]).toEqual([8, Math.round(Math.max(8, from.x + from.width - to.width))]);
-    await list.locator(".lang-close").click();
+    expect(Math.round(to.y - from.y - from.height)).toBe(6);
+    expect(Math.abs(first - to.x), "the list is in its place from the first frame").toBeLessThanOrEqual(1);
+    expect(to.x).toBeGreaterThanOrEqual(7.5);
+    // The right edges line up, unless the list would leave the window on the left.
+    if (to.x > 8.5) expect(Math.abs(to.x + to.width - from.x - from.width)).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Escape");
     await expect(list).toBeHidden();
   });
 

@@ -11,12 +11,12 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 import { SUIDO_LEVEL_COUNTS } from "../dist/levels.js";
 import { SUIDO_PLAY_STYLE } from "../dist/play-entry.js";
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "suido";
@@ -55,15 +55,11 @@ const BUILDER_TEXTS = {
     description: "決まった問題か今日の問題を選び、表示を確かめて、埋め込みコードをコピーできます。",
   },
 };
-const credits = pageCreditsHtml(
-  {
-    en: "The pieces and levels are this package's own work, under the MIT licence. No one else's data is used.",
-    ja: "駒とレベルはこのパッケージで作ったものです（MITライセンス）。外部のデータは使っていません。",
-  },
-  { href: NOTICE },
-);
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
 const framed = (html, texts) =>
-  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
+  html
+    .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
+    .replace("<!--frame:credits-->", pageCreditsHtml({ en: credits.en, ja: credits.ja }, { href: credits.href }));
 
 const uses = [
   `const rows = await loadSuidoLevels("8x8")  // 256 levels, easiest first, each with exactly one answer`,
@@ -105,19 +101,21 @@ const pageParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
-const page = framed(
-  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
-  INDEX_TEXTS,
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8").replace(
+    /<!-- ?family:([A-Za-z]+) ?-->/g,
+    (match, key) => pageParts[key] ?? match,
+  ),
+  { id, own: [{ id: "pieces", en: "Pieces", ja: "駒の一覧" }], api: "api.html" },
 );
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
-// The docs build copies this sheet too. Keep muted text readable against the family's light page.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n:root { --muted: #62665f; }\n`);
+cpSync(familyCssPath(), "site/family.css");
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
@@ -134,9 +132,6 @@ await build({
   minify: true,
   logLevel: "silent",
 });
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Suido", icon: ICON }));
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
@@ -171,7 +166,7 @@ const builderParts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(
