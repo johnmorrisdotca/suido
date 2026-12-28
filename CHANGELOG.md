@@ -7,9 +7,12 @@ board and its answer, and a seed makes the board it always made.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-28
+
 ### Changed
 
 - The demo and the builder say at the top what the page is, with a way home, and credit the work above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.9.0] - 2026-12-22
 
@@ -299,7 +302,8 @@ drawing, and a demo to play.
 - A demo in English and Japanese, with the family's cloth patches, a hint, a
   timer, and keyboard play.
 
-[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/suido/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/johnmorrisdotca/suido/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/johnmorrisdotca/suido/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/johnmorrisdotca/suido/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/johnmorrisdotca/suido/compare/v1.6.1...v1.7.0

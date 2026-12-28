@@ -226,8 +226,7 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();

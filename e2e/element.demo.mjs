@@ -108,6 +108,6 @@ test("a tag taken out of the page takes its drawing with it, and put back it dra
 
 test("the demo has a tag of its own on the page, and it plays", async ({ page }) => {
   const { open } = await import("./demo.mjs");
-  await open(page, "?size=5x5&level=1");
+  await open(page, "?size=5x5&level=1#tag-title");
   await expect(page.locator(`${at("tag")} .sd-cell`)).toHaveCount(36);
 });

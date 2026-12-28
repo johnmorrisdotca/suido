@@ -14,43 +14,43 @@
       "gzip": 16883
     },
     "./element": {
-      "minified": 129184,
-      "gzip": 58698,
+      "minified": 59838,
+      "gzip": 20246,
       "chunks": {
         "count": 18,
-        "minified": 922052,
-        "gzip": 411924,
-        "largestGzip": 48661
+        "minified": 991398,
+        "gzip": 450376,
+        "largestGzip": 58698
       }
     },
     "./element/define": {
-      "minified": 129184,
-      "gzip": 58698,
+      "minified": 59843,
+      "gzip": 20253,
       "chunks": {
         "count": 18,
-        "minified": 922057,
-        "gzip": 411931,
-        "largestGzip": 48661
+        "minified": 991398,
+        "gzip": 450376,
+        "largestGzip": 58698
       }
     },
     "./catalogue": {
-      "minified": 129156,
-      "gzip": 58651,
+      "minified": 12007,
+      "gzip": 4153,
       "chunks": {
         "count": 17,
-        "minified": 873192,
-        "gzip": 394878,
-        "largestGzip": 48620
+        "minified": 990341,
+        "gzip": 449376,
+        "largestGzip": 58651
       }
     },
     "./levels": {
-      "minified": 129156,
-      "gzip": 58651,
+      "minified": 39326,
+      "gzip": 5308,
       "chunks": {
         "count": 17,
-        "minified": 900511,
-        "gzip": 396033,
-        "largestGzip": 48620
+        "minified": 990341,
+        "gzip": 449376,
+        "largestGzip": 58651
       }
     },
     "./levels-info": {

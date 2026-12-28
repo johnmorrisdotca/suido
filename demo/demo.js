@@ -48,6 +48,25 @@ const WORDS = {
     mode: "Play",
     modeLevels: "Levels",
     modeMake: "Make a board",
+    pageBuilder: "Build an embed",
+    howAim: "Aim",
+    howAimText:
+      "Turn the pieces until water flows from the pump to every place it has to reach, with no pipe left open. Each level has one answer.",
+    howTurn: "Turning",
+    howTurnText: "Tap a piece to turn it a quarter. The button under the board changes which way it turns.",
+    howWater: "Water",
+    howWaterText:
+      "Blue pipes carry water. A pipe that ends against a wall or a closed side is open, and has to be turned.",
+    howKinds: "Three kinds of board",
+    howKindsText: "Fill the whole network, reach only the drains, or make one path from the inlet to the outlet.",
+    howLocked: "Locks and walls",
+    howLockedText: "A piece with a padlock already faces the right way and cannot turn. Water cannot cross a wall.",
+    howEdges: "Edges that join",
+    howEdgesText: "On some boards, water that leaves one edge comes back in on the opposite edge.",
+    howBig: "Big pieces and blocks",
+    howBigText: "A big piece fills four squares and turns as one. A block is four pieces that turn together.",
+    howLevels: "Levels",
+    howLevelsText: "Levels come in blocks of sixteen, from easy to hard. Solve a whole block to open the next.",
     boardTitle: "Board",
     size: "Size",
     shapes: "Pipes",
@@ -118,9 +137,9 @@ const WORDS = {
     familiesText:
       "A family is the big pieces whose pipes have the same numbers of openings: 2+2 is two pipes of two openings each, and 1+1+1 is three pipes of one opening each. There are 32 families, and each picture is one shape of its family, with how many shapes it has.",
     family: (name, count) => `${name} · ${count}`,
-    moreTitle: "Using it",
+    moreTitle: "In your code",
     moreText:
-      "The board above is the package itself: the rules, the solver, the generator, the levels and the drawing. Each line below is all it takes.",
+      "This site runs on the package itself: the rules, the solver, the generator, the levels and the drawing. Each line below is all it takes.",
     tagTitle: "As a tag",
     tagText: "The same board in one element, with no framework: its twists as chips, and a hint to ask for.",
     embedTitle: "Put it in your page",
@@ -137,6 +156,24 @@ const WORDS = {
     mode: "遊び方",
     modeLevels: "レベル",
     modeMake: "盤面を作る",
+    pageBuilder: "埋め込みコードの作成",
+    howAim: "目的",
+    howAimText:
+      "駒を回して、ポンプの水を必要な場所すべてに届けます。開いたままの端があってはいけません。答えは、どのレベルも一つです。",
+    howTurn: "回し方",
+    howTurnText: "駒を押すと4分の1回ります。盤の下のボタンで、回る向きを変えられます。",
+    howWater: "水",
+    howWaterText: "青いパイプには水が通っています。壁や閉じた側に向いている端は開いたままなので、駒を回します。",
+    howKinds: "盤の種類",
+    howKindsText: "全部のパイプをつなぐ盤、排水口まで届ける盤、入口から出口まで一本の道を作る盤があります。",
+    howLocked: "固定駒と壁",
+    howLockedText: "鍵の印がある駒は、正しい向きのまま固定されています。水は壁を越えられません。",
+    howEdges: "端がつながる盤",
+    howEdgesText: "盤の端から出た水が、反対側の端から入ってくる盤もあります。",
+    howBig: "大きな駒とブロック",
+    howBigText: "大きな駒は4マスを使い、一つの駒として回ります。ブロックは、四つの駒がいっしょに回ります。",
+    howLevels: "レベル",
+    howLevelsText: "やさしい順に、16レベルずつのまとまりになっています。まとまりをすべて解くと、次が開きます。",
     boardTitle: "盤",
     size: "大きさ",
     shapes: "細長い盤",
@@ -211,9 +248,9 @@ const WORDS = {
     familiesText:
       "グループとは、パイプごとの口の数が同じ大きな駒のことです。2+2は口が2つのパイプ2本、1+1+1は口が1つのパイプ3本です。32グループあり、絵はそれぞれのグループの形を1つずつ、形の数といっしょに示します。",
     family: (name, count) => `${name} ・ ${count}通り`,
-    moreTitle: "使い方",
+    moreTitle: "コードで使う",
     moreText:
-      "上の盤面は、このパッケージそのもの（ルール、ソルバー、盤面の生成、レベル、描画）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
+      "このサイトは、このパッケージそのもの（ルール、ソルバー、盤面の生成、レベル、描画）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     tagTitle: "タグとして",
     tagText: "同じ盤面を、フレームワークなしの一つの要素で。仕掛けがチップで出て、ヒントも頼めます。",
     embedTitle: "自分のページに入れる",
@@ -481,7 +518,7 @@ function address() {
   history.replaceState(
     history.state,
     "",
-    `${location.pathname}?${query}${language.asked !== null ? `&lang=${language.lang}` : ""}${cloth !== null ? `&cloth=${cloth}` : ""}`,
+    `${location.pathname}?${query}${language.asked !== null ? `&lang=${language.lang}` : ""}${cloth !== null ? `&cloth=${cloth}` : ""}${location.hash}`,
   );
 }
 
@@ -985,8 +1022,7 @@ if (inLevels()) void openAny(null);
 else makeBoard(true);
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();
